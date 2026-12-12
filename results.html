@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results | Xarwis Intelligent Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
+    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hud-dock" aria-label="Background Cursor Physics">
+        <div class="hud-coords">
+            <span class="live-dot"></span>
+            <span id="hud-coords-readout">X:0512 Y:0384</span>
+        </div>
+        <div class="hud-mode-group">
+            <span>FIELD:</span>
+            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+            <div class="brand-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                </svg>
+            </div>
+            <div class="brand-wordmark">
+                <span class="brand-name">XARWIS</span>
+                <span class="brand-tag">GROWTH.OS // NY</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Overview</a>
+            <a href="solutions.html" class="nav-link">Solutions</a>
+            <a href="process.html" class="nav-link">How It Works</a>
+            <a href="results.html" class="nav-link active">Results</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="contact.html" class="btn-cyber btn-cyber-sm"><span>Get Started</span><i class="fas fa-arrow-right"></i></a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <div class="cyber-eyebrow"><i class="fas fa-chart-line"></i><span data-scramble>VERIFIED TELEMETRY // 03</span></div>
+                        <h1 class="page-title">Proven <span class="text-gradient">Market Impact</span></h1>
+                        <p class="page-subtitle">Real pipeline growth, protected deliverability, and autonomous revenue workflows engineered for B2B leaders.</p>
+                    </div>
+                    <a href="pricing.html" class="btn-cyber-outline"><span>Next: Pricing Plans</span><i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="results-layout">
+                    <div class="impact-grid">
+                        <div class="holo-card impact-card" data-tilt>
+                            <div class="impact-num" data-count-to="220" data-prefix="+" data-suffix="%">+220%</div>
+                            <div class="impact-label">Qualified Lead Growth</div>
+                        </div>
+                        <div class="holo-card impact-card" data-tilt>
+                            <div class="impact-num" data-count-to="3" data-suffix="x">3x</div>
+                            <div class="impact-label">New Markets Entered</div>
+                        </div>
+                        <div class="holo-card impact-card" data-tilt>
+                            <div class="impact-num" data-count-to="300" data-prefix="+" data-suffix="%">+300%</div>
+                            <div class="impact-label">Sales Team Productivity</div>
+                        </div>
+                        <div class="holo-card impact-card" data-tilt>
+                            <div class="impact-num" data-count-to="6" data-suffix=" MO">6 MO</div>
+                            <div class="impact-label">Time to Full Scale</div>
+                        </div>
+                    </div>
+
+                    <article class="holo-card testimonial-card" data-tilt>
+                        <div>
+                            <div class="verified-tag">
+                                <i class="fas fa-shield-check"></i>
+                                <span>VERIFIED CLIENT CASE // TECHGROWTH INC.</span>
+                            </div>
+                            <blockquote class="testimonial-quote">
+                                "Xarwis transformed our lead generation process. Their business development team helped us enter three new markets and increased our qualified leads by 220% in just six months."
+                            </blockquote>
+                        </div>
+                        <div class="client-row">
+                            <div class="client-avatar">SJ</div>
+                            <div class="client-meta">
+                                <h4>Sarah Johnson</h4>
+                                <p>CEO, TechGrowth Inc.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Deployment Outcomes -->
+                <div class="content-block">
+                    <h2 class="block-title">Engineered Outbound &amp; Automation Outcomes</h2>
+                    <p class="block-sub">How our ICP scraping, n8n workflows, and isolated cold email architecture perform across industries.</p>
+                    <div class="grid-3">
+                        <div class="holo-card info-panel" data-tilt>
+                            <span class="panel-badge">OUTBOUND // ICP + INTENT</span>
+                            <h4>Precision Pipeline Generation</h4>
+                            <p>By pairing custom scraping with live intent signals, outreach hits decision-makers at the exact moment they are evaluating solutions—via both LinkedIn and email.</p>
+                        </div>
+                        <div class="holo-card info-panel" data-tilt>
+                            <span class="panel-badge">AUTOMATION // N8N ORCHESTRATION</span>
+                            <h4>Zero-Drop Cross-Data Flow</h4>
+                            <p>Self-running n8n pipelines enrich every lead, filter duplicates against your CRM, notify sales reps in real time, and route qualified replies straight to your calendar.</p>
+                        </div>
+                        <div class="holo-card info-panel" data-tilt>
+                            <span class="panel-badge">DELIVERABILITY // ZERO RISK</span>
+                            <h4>Primary Domain Protection</h4>
+                            <p>All cold campaigns run on isolated domains, separate tenants, and plain-text verified senders—maintaining inbox placement without risking your core brand.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bar">
+            <span>&copy; 2026 Xarwis Growth Solutions &middot; New York, NY</span>
+            <div class="footer-mini-links">
+                <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
+                <a href="tel:+17184449157">+1 (718) 444-9157</a>
+                <a href="contact.html">Schedule Demo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bg-engine.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

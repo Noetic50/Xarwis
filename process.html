@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | Xarwis Intelligent Growth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
+    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hud-dock" aria-label="Background Cursor Physics">
+        <div class="hud-coords">
+            <span class="live-dot"></span>
+            <span id="hud-coords-readout">X:0512 Y:0384</span>
+        </div>
+        <div class="hud-mode-group">
+            <span>FIELD:</span>
+            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+            <div class="brand-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                </svg>
+            </div>
+            <div class="brand-wordmark">
+                <span class="brand-name">XARWIS</span>
+                <span class="brand-tag">GROWTH.OS // NY</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Overview</a>
+            <a href="solutions.html" class="nav-link">Solutions</a>
+            <a href="process.html" class="nav-link active">How It Works</a>
+            <a href="results.html" class="nav-link">Results</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="contact.html" class="btn-cyber btn-cyber-sm"><span>Get Started</span><i class="fas fa-arrow-right"></i></a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="container">
+                <div class="page-header">
+                    <div>
+                        <div class="cyber-eyebrow"><i class="fas fa-diagram-project"></i><span data-scramble>EXECUTION PROTOCOL // 02</span></div>
+                        <h1 class="page-title">How We <span class="text-gradient">Drive Growth</span></h1>
+                        <p class="page-subtitle">We handle the entire outbound &amp; automation build—from ICP scraping and isolated domain warm-up to self-running n8n AI pipelines.</p>
+                    </div>
+                    <a href="results.html" class="btn-cyber-outline"><span>Next: Proven Results</span><i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <div class="process-track">
+                    <article class="holo-card process-card" data-tilt>
+                        <div class="step-badge">01</div>
+                        <h3>ICP &amp; Infrastructure Setup</h3>
+                        <p>We map your Ideal Customer Profile, configure web scraping and intent-signal feeds, and provision isolated cold email domains with full DNS alignment and gradual warm-up.</p>
+                        <div class="process-meta">// PHASE_01: ICP + ISOLATED INFRA</div>
+                    </article>
+
+                    <article class="holo-card process-card" data-tilt>
+                        <div class="step-badge">02</div>
+                        <h3>n8n Engine &amp; Outbound Launch</h3>
+                        <p>We wire custom n8n workflows that cross-connect your scraped data, AI enrichment, LinkedIn outreach, email sequences, and CRM—so your outbound engine runs autonomously.</p>
+                        <div class="process-meta">// PHASE_02: AUTONOMOUS DEPLOYMENT</div>
+                    </article>
+
+                    <article class="holo-card process-card" data-tilt>
+                        <div class="step-badge">03</div>
+                        <h3>Monitoring &amp; Scaling</h3>
+                        <p>We run daily deliverability checks, seed inbox placement tests, micro-segment copy refinements, and horizontal capacity scaling—retiring and rotating any domain cleanly.</p>
+                        <div class="process-meta">// PHASE_03: PROTECT &amp; COMPOUND</div>
+                    </article>
+                </div>
+
+                <!-- Phased Execution Blueprint -->
+                <div class="content-block">
+                    <h2 class="block-title">Phased Execution — Zero Risk to Your Brand</h2>
+                    <p class="block-sub">Every technical detail is handled end-to-end by Xarwis so your team only focuses on closing qualified meetings.</p>
+                    <div class="grid-3">
+                        <div class="holo-card info-panel" data-tilt>
+                            <span class="panel-badge">STAGE 01 // BRIDGE &amp; WARM-UP</span>
+                            <h4>Clean DNS &amp; Gradual Ramping</h4>
+                            <ul class="compact-list">
+                                <li><i class="fas fa-angle-right"></i><span>Separate lookalike domains registered early to age cleanly.</span></li>
+                                <li><i class="fas fa-angle-right"></i><span>SPF, DKIM &amp; DMARC verified before a single email goes out.</span></li>
+                                <li><i class="fas fa-angle-right"></i><span>Gradual mailbox warm-up and seed inbox placement checks.</span></li>
+                            </ul>
+                        </div>
+                        <div class="holo-card info-panel" data-tilt>
+                            <span class="panel-badge">STAGE 02 // N8N &amp; FULL OUTBOUND</span>
+                            <h4>Self-Running Cross-Data Engine</h4>
+                            <ul class="compact-list">
+                                <li><i class="fas fa-angle-right"></i><span>Automated scraping + intent triggers feed verified ICP leads daily.</span></li>
+                                <li><i class="fas fa-angle-right"></i><span>n8n routes &amp; enriches prospects across LinkedIn, email &amp; CRM.</span></li>
+                                <li><i class="fas fa-angle-right"></i><span>Plain-text, hyper-personalized messaging tailored per segment.</span></li>
+                            </ul>
+                        </div>
+                        <div class="holo-card info-panel" data-tilt>
+                            <span class="panel-badge">STAGE 03 // REPUTATION SHIELD</span>
+                            <h4>Proactive Monitoring &amp; Scale</h4>
+                            <ul class="compact-list">
+                                <li><i class="fas fa-angle-right"></i><span>Daily tracking of bounces, blocklists, and reply sentiment.</span></li>
+                                <li><i class="fas fa-angle-right"></i><span>Horizontal scaling by adding infrastructure—never overloading caps.</span></li>
+                                <li><i class="fas fa-angle-right"></i><span>Disposable mailboxes retired and replaced before impact.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="holo-card content-block" style="padding: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+                    <div>
+                        <h3 style="font-family: var(--font-display); font-size: 1.2rem;">We Handle Everything For You</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.92rem;">You share your ideal buyer profile—we build the scrapers, n8n workflows, LinkedIn outreach, and isolated email infrastructure.</p>
+                    </div>
+                    <a href="contact.html" class="btn-cyber"><span>Start Strategy Audit</span><i class="fas fa-rocket"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bar">
+            <span>&copy; 2026 Xarwis Growth Solutions &middot; New York, NY</span>
+            <div class="footer-mini-links">
+                <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
+                <a href="tel:+17184449157">+1 (718) 444-9157</a>
+                <a href="contact.html">Schedule Demo</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bg-engine.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
