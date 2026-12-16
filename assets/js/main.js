@@ -240,7 +240,7 @@
             const mailLink = document.getElementById('form-direct-mail');
             if (mailLink) mailLink.setAttribute('href', mailtoUrl);
             if (detailEl) {
-                detailEl.textContent = `Prepared inquiry for ${name}${company ? ` (${company})` : ''} — ${service}. Click below to send directly to info@Xarwis.com (or connect your private GitHub relay in assets/js/main.js).`;
+                detailEl.textContent = `Thank you, ${name}${company ? ` (${company})` : ''}. Your inquiry for ${service} is ready — click below to send it directly to info@Xarwis.com.`;
             }
         });
     }
