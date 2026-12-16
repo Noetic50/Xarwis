@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — Xarwis Lab | Offline Clinical Laboratory Software</title>
+    <meta name="description" content="Xarwis Lab — Fast, reliable, 100% offline clinical laboratory reporting, billing, and multi-volume diagnostic lab management software for Windows 10 and Windows 11.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6">
+    <link rel="canonical" href="https://xarwis.com/products.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Products — Xarwis Lab | Offline Clinical Laboratory Software">
+    <meta property="og:description" content="Xarwis Lab — Fast, reliable, 100% offline clinical laboratory reporting, billing, and multi-volume diagnostic lab management software for Windows 10 and Windows 11.">
+    <meta property="og:url" content="https://xarwis.com/products.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Xarwis Lab", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "MedicalApplication", "installUrl": "https://apps.microsoft.com/detail/9NMS3WS8GFV7?hl=en-us&gl=IN&ocid=pdpshare", "publisher": {"@type": "Organization", "name": "Xarwis Technology Solutions"}}</script>
+</head>
+<body>
+    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
+    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hud-dock" aria-label="Background Cursor Physics">
+        <div class="hud-coords">
+            <span class="live-dot"></span>
+            <span id="hud-coords-readout">X:0512 Y:0384</span>
+        </div>
+        <div class="hud-mode-group">
+            <span>FIELD:</span>
+            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
+            <div class="brand-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                </svg>
+            </div>
+            <div class="brand-wordmark">
+                <span class="brand-name">XARWIS</span>
+                <span class="brand-tag">TECH.OS // NY</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Overview</a>
+            <div class="nav-item">
+                <a href="solutions.html" class="nav-link nav-link-has-menu">
+                    <span>Services</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="service-bd.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-crosshairs"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>End-to-End Business Development</strong>
+                            <span>ICP, Apollo/Clay/ZoomInfo, LinkedIn &amp; CRM tracking</span>
+                        </div>
+                    </a>
+                    <a href="service-email.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Email Marketing</strong>
+                            <span>Isolated domains, SPF/DKIM/DMARC &amp; warm-up</span>
+                        </div>
+                    </a>
+                    <a href="service-ai.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-diagram-project"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>AI Automation</strong>
+                            <span>n8n workflows, API bridges &amp; CRM auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-link-has-menu active">
+                    <span>Products</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html" class="nav-dropdown-link active">
+                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Xarwis Lab</strong>
+                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="process.html" class="nav-link">How It Works</a>
+            <a href="results.html" class="nav-link">Results</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="https://apps.microsoft.com/detail/9NMS3WS8GFV7?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener noreferrer" class="btn-cyber btn-cyber-sm">
+                <i class="fab fa-microsoft"></i>
+                <span>Get Xarwis Lab</span>
+            </a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="linear-flow">
+                <div>
+                    <div class="cyber-eyebrow"><i class="fas fa-flask-vial"></i><span data-scramble>XARWIS TECHNOLOGY SOLUTIONS // DESKTOP PRODUCT</span></div>
+                    <h1 class="page-title">Xarwis Lab — <span class="text-gradient">Offline Clinical Laboratory Reporting &amp; Billing Software</span></h1>
+                    <p class="page-subtitle">
+                        <strong>Fast, Reliable, 100% Offline Diagnostic Lab Management for Windows.</strong> Built by Xarwis Technology Solutions specifically for pathology labs, diagnostic centers, and clinics.
+                    </p>
+                    <div class="cta-row">
+                        <a href="https://apps.microsoft.com/detail/9NMS3WS8GFV7?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener noreferrer" class="ms-store-btn">
+                            <i class="fab fa-microsoft"></i>
+                            <span>Install Directly from Microsoft Store</span>
+                        </a>
+                        <a href="contact.html?plan=Xarwis%20Lab%20Licensing" class="btn-cyber-outline">
+                            <i class="fas fa-envelope"></i>
+                            <span>Licensing &amp; Support Inquiry</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hover-Expandable Product Summary Card -->
+                <div class="holo-card expand-card" data-tilt>
+                    <div class="expand-card-top">
+                        <div class="expand-card-title-row">
+                            <div class="service-icon-box"><i class="fas fa-microscope"></i></div>
+                            <div>
+                                <span class="service-code">WINDOWS 10 &amp; 11 // 100% OFFLINE</span>
+                                <h3>Xarwis Lab Desktop Suite</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <p>
+                        Xarwis Lab is a complete desktop diagnostic reporting, patient billing, and laboratory data management system built specifically for pathology labs, diagnostic centers, and clinics. Designed to run <strong>100% offline on Windows 10 and Windows 11</strong>, it delivers instant report generation, automated calculations, professional A4 printing, multi-currency billing, WhatsApp PDF sharing, and multi-volume database scalability — with zero cloud dependency or monthly internet headaches.
+                    </p>
+                    <div class="expand-drawer">
+                        <div class="expand-drawer-inner">
+                            <div class="stack-pills">
+                                <span class="stack-pill">5 Built-In Lab Departments</span>
+                                <span class="stack-pill">Auto Derived Values &amp; Flags</span>
+                                <span class="stack-pill">30 A4 Print Templates</span>
+                                <span class="stack-pill">One-Click PDF + Ctrl+V</span>
+                                <span class="stack-pill">50,000 Records / Volume SQLite</span>
+                                <span class="stack-pill">4-Day Full Free Trial</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="expand-cta-row">
+                        <span>HOVER FOR SUMMARY HIGHLIGHTS &middot; DIRECT MICROSOFT STORE INSTALL</span>
+                        <a href="https://apps.microsoft.com/detail/9NMS3WS8GFV7?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener noreferrer">Download on Microsoft Store <i class="fas fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <!-- 01: Diagnostic Test Catalog -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">01</div>
+                        <div>
+                            <span class="panel-badge">DIAGNOSTIC CATALOG</span>
+                            <h2>Ready-to-Use Diagnostic Test Catalog + Custom Test &amp; Package Builder</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-droplet"></i><span><strong>Hematology:</strong> 3-Part &amp; 5-Part CBC, Haemoglobin, E.S.R., Blood Group, BT/CT, Coagulogram (PT-INR/APTT).</span></li>
+                        <li><i class="fas fa-vial"></i><span><strong>Biochemistry:</strong> Blood Sugar F/PP/R, OGTT, HbA1c, KFT/Renal, Serum Electrolytes, Calcium, Uric Acid, Phosphorus, LFT, Serum Bilirubin, Amylase, Lipase, Lipid Profile, Iron Studies.</span></li>
+                        <li><i class="fas fa-dna"></i><span><strong>Immunology &amp; Immunoassay:</strong> Thyroid Profile (T3/T4/TSH), Vitamin B12, 25-OH Vitamin D, Beta-HCG.</span></li>
+                        <li><i class="fas fa-bacteria"></i><span><strong>Serology:</strong> CRP Quantitative/Qualitative, RF Quantitative/Qualitative, Widal, Typhidot IgG/IgM, H. Pylori, Hepatitis Screening Panel, HBsAg/HCV/HIV I &amp; II, VDRL, UPT.</span></li>
+                        <li><i class="fas fa-microscope"></i><span><strong>Clinical Pathology:</strong> Urine R/M, Urine Protein, Semen Examination.</span></li>
+                        <li><i class="fas fa-boxes-stacked"></i><span><strong>Built-In &amp; Custom Profiles/Packages:</strong> Comes with <strong>ANC Profile</strong>, <strong>Surgical Profile</strong>, and <strong>Body Profile</strong>, plus an easy <strong>Create Package</strong> builder to combine any built-in or custom tests into your own priced packages.</span></li>
+                        <li><i class="fas fa-sliders"></i><span><strong>Full Test Customization:</strong> Add new custom test panels, customize test methods and reference ranges, or hide panels your lab does not run.</span></li>
+                    </ul>
+                </article>
+
+                <!-- 02: Smart Report Entry -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">02</div>
+                        <div>
+                            <span class="panel-badge">REPORTING ENGINE</span>
+                            <h2>Smart Report Entry &amp; Auto-Calculations</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-check-circle"></i><span><strong>Scrollable Multi-Select Test Picker:</strong> Quickly search and select multiple individual tests or packages from a clean dropdown with active selection chips.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Automatic Derived Values &amp; Range Flagging:</strong> Automatically computes derived clinical parameters (such as Indirect Bilirubin, Globulin &amp; A/G Ratio, BUN &amp; BUN/Creatinine Ratio, eAG from HbA1c, Lipid ratios, and CBC indices) and highlights out-of-range values with clear High/Low flags.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Complete Patient Metadata:</strong> Auto-incrementing Registration Numbers with barcode display, Collection &amp; Reported timestamps, Referring Doctor, Tested By / Verified By staff fields, and optional Patient Photo support.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Unsaved Work Protection:</strong> Smart prompts prevent accidental data loss when switching patients or closing the software.</span></li>
+                    </ul>
+                </article>
+
+                <!-- 03: Billing & Discounts -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">03</div>
+                        <div>
+                            <span class="panel-badge">FINANCIALS</span>
+                            <h2>Complete Billing, Discounts &amp; Balance Tracking</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-check-circle"></i><span><strong>Integrated Receipt &amp; Payment System:</strong> Automatic pricing per test and package with <strong>multi-currency support</strong>, flat-amount or percentage discounts, and instant Net Payable calculation.</span></li>
+                        <li><i class="fas fa-check-circle"></i><span><strong>Partial Payments &amp; Due Tracking:</strong> Record Full Paid, Partial (Balance Due), or Unpaid statuses with expandable <strong>Payment Trail Logs</strong> and one-click filtering by payment status in Saved Reports.</span></li>
+                    </ul>
+                </article>
+
+                <!-- 04: 30 Print Templates -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">04</div>
+                        <div>
+                            <span class="panel-badge">PRINTING</span>
+                            <h2>30 Professional A4 Print Templates &amp; Live Preview</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-print"></i><span>Choose from <strong>30 built-in Print Templates</strong> (Colored, Black &amp; White, Dim/Eco, and multiple layout styles) to match your lab stationery or plain-paper letterhead.</span></li>
+                        <li><i class="fas fa-sliders"></i><span>Customize your <strong>Clinic Details</strong> (clinic name, tagline, address, logo, signatures) and <strong>Print Layout</strong> (margins, spacing, page breaks, and header/footer options) with instant print preview.</span></li>
+                    </ul>
+                </article>
+
+                <!-- 05: PDF & WhatsApp Sharing -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">05</div>
+                        <div>
+                            <span class="panel-badge">EXPORT &amp; SHARING</span>
+                            <h2>Instant PDF Export &amp; WhatsApp Report/Receipt Sharing</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fab fa-whatsapp"></i><span><strong>One-Click WhatsApp Workflow:</strong> Generate separate <strong>Report PDF</strong> and <strong>Bill/Receipt PDF</strong> files (or send a <strong>Balance Reminder</strong> with receipt attached), automatically copied to your clipboard so you can simply open WhatsApp and press <strong>Ctrl + V</strong>.</span></li>
+                        <li><i class="fas fa-address-book"></i><span>Supports storing primary and secondary patient contact numbers inside local records for fast patient sharing.</span></li>
+                    </ul>
+                </article>
+
+                <!-- 06: Scalable Database & Auto-Backup -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">06</div>
+                        <div>
+                            <span class="panel-badge">DATABASE ARCHITECTURE</span>
+                            <h2>Multi-Volume Scalable Database &amp; Crash-Safe Auto-Backup</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-database"></i><span><strong>Built for High-Volume Labs:</strong> Automatically shards records cleanly across database volumes (<strong>up to 50,000 records / 150 MB per volume</strong>) so searching and saving stay fast even as your archive grows into tens of thousands of patients.</span></li>
+                        <li><i class="fas fa-shield-halved"></i><span><strong>Crash-Resilient SQLite Engine:</strong> Uses WAL journaling and atomic backup operations to protect saved patient records against unexpected power cuts or interruptions.</span></li>
+                        <li><i class="fas fa-rotate"></i><span><strong>Smart Auto-Backup &amp; Easy Restore:</strong> Schedule automatic incremental or full volume backups to any separate folder or drive (such as <code>D:\</code>, Desktop, or OneDrive) and restore full or merged databases anytime with live progress tracking.</span></li>
+                    </ul>
+                </article>
+
+                <!-- 07: Security, Licensing, Ideal For & System Requirements -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">07</div>
+                        <div>
+                            <span class="panel-badge">SECURITY &amp; REQUIREMENTS</span>
+                            <h2>Security, Diagnostics, Licensing &amp; System Requirements</h2>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-lock"></i><span><strong>Role &amp; Action Passwords:</strong> Separate login password and delete-report password protection to prevent unauthorized edits or deletions.</span></li>
+                        <li><i class="fas fa-key"></i><span><strong>4-Day Free Trial &amp; Flexible Offline Activation:</strong> Start immediately with a 4-day full trial, then activate offline with hardware-bound <strong>1 Month, 3 Months, 6 Months, 1 Year, or Custom Plans</strong> — with built-in activation request support.</span></li>
+                        <li><i class="fas fa-bug"></i><span><strong>Built-In Diagnostics:</strong> Self-diagnostic Freeze &amp; Debug Logs with one-click clipboard copy for fast troubleshooting whenever support is needed.</span></li>
+                        <li><i class="fas fa-hospital"></i><span><strong>Ideal For:</strong> Clinical Pathology &amp; Diagnostic Laboratories, Hospitals &amp; Nursing Home Labs, Polyclinics &amp; Health Checkup Centers, and Rural &amp; High-Volume Diagnostic Centers needing reliable offline software.</span></li>
+                        <li><i class="fab fa-windows"></i><span><strong>System Requirements:</strong> Windows 10 or Windows 11 (64-bit) &middot; No internet required for daily lab operations (only needed for WhatsApp sharing or online updates) &middot; PDF Export Support via Microsoft Edge or Google Chrome.</span></li>
+                    </ul>
+                    <div class="cta-row">
+                        <a href="https://apps.microsoft.com/detail/9NMS3WS8GFV7?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener noreferrer" class="ms-store-btn">
+                            <i class="fab fa-microsoft"></i>
+                            <span>Get Xarwis Lab on Microsoft Store</span>
+                        </a>
+                        <a href="contact.html?plan=Xarwis%20Lab%20Licensing" class="btn-cyber-outline">
+                            <i class="fas fa-envelope"></i>
+                            <span>Contact Support (info@Xarwis.com)</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bar">
+            <span>&copy; 2026 Xarwis Technology Solutions &middot; New York, NY</span>
+            <div class="footer-mini-links">
+                <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
+                <a href="https://apps.microsoft.com/detail/9NMS3WS8GFV7?hl=en-us&gl=IN&ocid=pdpshare" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bg-engine.js?v=6"></script>
+    <script src="assets/js/main.js?v=6"></script>
+</body>
+</html>

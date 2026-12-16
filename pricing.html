@@ -3,12 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricing | Xarwis Intelligent Growth</title>
+    <title>Pricing | Xarwis</title>
+    <meta name="description" content="Flexible monthly growth memberships and custom implementation plans tailored to your pipeline goals.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6">
+    <link rel="canonical" href="https://xarwis.com/pricing.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pricing | Xarwis">
+    <meta property="og:description" content="Flexible monthly growth memberships and custom implementation plans tailored to your pipeline goals.">
+    <meta property="og:url" content="https://xarwis.com/pricing.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
 </head>
 <body>
     <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
@@ -42,15 +50,59 @@
             </div>
             <div class="brand-wordmark">
                 <span class="brand-name">XARWIS</span>
-                <span class="brand-tag">GROWTH.OS // NY</span>
+                <span class="brand-tag">TECH.OS // NY</span>
             </div>
         </a>
 
         <div class="nav-links" id="nav-links">
             <a href="index.html" class="nav-link">Overview</a>
-            <a href="solutions.html" class="nav-link">Solutions</a>
+            <div class="nav-item">
+                <a href="solutions.html" class="nav-link nav-link-has-menu">
+                    <span>Services</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="service-bd.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-crosshairs"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>End-to-End Business Development</strong>
+                            <span>ICP, Apollo/Clay/ZoomInfo, LinkedIn &amp; CRM tracking</span>
+                        </div>
+                    </a>
+                    <a href="service-email.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Email Marketing</strong>
+                            <span>Isolated domains, SPF/DKIM/DMARC &amp; warm-up</span>
+                        </div>
+                    </a>
+                    <a href="service-ai.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-diagram-project"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>AI Automation</strong>
+                            <span>n8n workflows, API bridges &amp; CRM auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-link-has-menu">
+                    <span>Products</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Xarwis Lab</strong>
+                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
             <a href="process.html" class="nav-link">How It Works</a>
             <a href="results.html" class="nav-link">Results</a>
+            <a href="blog.html" class="nav-link">Blog</a>
             <a href="pricing.html" class="nav-link active">Pricing</a>
             <a href="contact.html" class="nav-link">Contact</a>
         </div>
@@ -63,99 +115,97 @@
 
     <main>
         <section class="page-section">
-            <div class="container">
-                <div class="page-header">
-                    <div>
-                        <div class="cyber-eyebrow"><i class="fas fa-infinity"></i><span data-scramble>MEMBERSHIP PLANS // 04</span></div>
-                        <h1 class="page-title">Monthly <span class="text-gradient">Growth Membership</span></h1>
-                        <p class="page-subtitle">Flexible monthly plans where we handle your entire ICP outbound setup, n8n AI automation, and isolated email infrastructure.</p>
+            <div class="linear-flow">
+                <div>
+                    <div class="cyber-eyebrow"><i class="fas fa-infinity"></i><span data-scramble>MEMBERSHIP PLANS</span></div>
+                    <h1 class="page-title">Monthly <span class="text-gradient">Growth Memberships</span></h1>
+                    <p class="page-subtitle">Transparent monthly retainers tailored to your target outreach volume, automation scope, and market expansion goals.</p>
+                </div>
+
+                <!-- Tier 1 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">01</div>
+                        <div>
+                            <span class="panel-badge">TIER 01 // SINGLE ENGINE</span>
+                            <h2>Focused Service Retainer</h2>
+                        </div>
                     </div>
-                </div>
+                    <p>Best for teams that want Xarwis to run one core pillar—either isolated Email Marketing infrastructure or a custom n8n AI Automation build.</p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-check"></i><span>Dedicated setup, testing &amp; ongoing maintenance</span></li>
+                        <li><i class="fas fa-check"></i><span>Weekly reporting &amp; performance adjustments</span></li>
+                    </ul>
+                    <div class="cta-row">
+                        <a href="contact.html?plan=Focused%20Service%20Retainer" class="btn-cyber-outline"><span>Request Pricing</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
 
-                <div class="pricing-grid">
-                    <article class="holo-card pricing-card" data-tilt>
+                <!-- Tier 2 -->
+                <article class="holo-card linear-block" data-tilt style="border-color: rgba(0, 240, 255, 0.52);">
+                    <div class="linear-block-header">
+                        <div class="step-index">02</div>
                         <div>
-                            <div class="plan-tag">TIER 01 // N8N + EMAIL</div>
-                            <h3>Autonomous Email &amp; n8n Core</h3>
-                            <p class="plan-desc">Fully managed isolated cold email infrastructure paired with n8n automation connecting your lead data and CRM.</p>
-                            <ul class="plan-features">
-                                <li><i class="fas fa-check"></i><span>Isolated domains, DNS &amp; warm-up handled</span></li>
-                                <li><i class="fas fa-check"></i><span>Custom n8n cross-data workflows</span></li>
-                                <li><i class="fas fa-check"></i><span>Daily deliverability &amp; inbox monitoring</span></li>
-                            </ul>
+                            <span class="panel-badge">TIER 02 // MOST POPULAR</span>
+                            <h2>Full Growth Membership</h2>
                         </div>
-                        <a href="contact.html?plan=AI%20Sales%20Automation" class="btn-cyber-outline" style="width: 100%;">Request Pricing</a>
-                    </article>
+                    </div>
+                    <p>Complete end-to-end execution combining Business Development, isolated Email Marketing, and autonomous AI Automation under one flexible monthly plan.</p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-check"></i><span>End-to-end outbound setup &amp; CRM pipeline governance</span></li>
+                        <li><i class="fas fa-check"></i><span>Managed isolated email infrastructure &amp; daily protection</span></li>
+                        <li><i class="fas fa-check"></i><span>Custom automated workflows connecting your stack 24/7</span></li>
+                    </ul>
+                    <div class="cta-row">
+                        <a href="contact.html?plan=Full%20Growth%20Membership" class="btn-cyber"><span>Contact Sales for Pricing</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
 
-                    <article class="holo-card pricing-card featured" data-tilt>
+                <!-- Tier 3 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">03</div>
                         <div>
-                            <div class="plan-tag">TIER 02 // MOST POPULAR</div>
-                            <h3>Full Growth Membership</h3>
-                            <p class="plan-desc">Complete end-to-end ICP lead generation engine—scraping, intent signals, LinkedIn + email outbound, and autonomous n8n automation.</p>
-                            <ul class="plan-features">
-                                <li><i class="fas fa-check"></i><span>ICP scraping &amp; live intent-signal sourcing</span></li>
-                                <li><i class="fas fa-check"></i><span>LinkedIn outreach + isolated cold email</span></li>
-                                <li><i class="fas fa-check"></i><span>Self-running n8n AI automation engine</span></li>
-                                <li><i class="fas fa-check"></i><span>Full domain protection &amp; rotation</span></li>
-                            </ul>
+                            <span class="panel-badge">TIER 03 // ENTERPRISE</span>
+                            <h2>Multi-Market Enterprise Scale</h2>
                         </div>
-                        <a href="contact.html?plan=Full%20Growth%20Membership" class="btn-cyber" style="width: 100%;">Contact Sales for Pricing</a>
-                    </article>
+                    </div>
+                    <p>Bespoke multi-region capacity, custom API engineering, and dedicated strategic oversight for organizations scaling across territories.</p>
+                    <div class="cta-row">
+                        <a href="contact.html?plan=Multi-Market%20Enterprise%20Scale" class="btn-cyber-outline"><span>Book Custom Briefing</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
 
-                    <article class="holo-card pricing-card" data-tilt>
-                        <div>
-                            <div class="plan-tag">TIER 03 // ENTERPRISE</div>
-                            <h3>Multi-Market Scale</h3>
-                            <p class="plan-desc">Expanded outbound capacity, multi-region ICP engines, and custom multi-system n8n integrations across your stack.</p>
-                            <ul class="plan-features">
-                                <li><i class="fas fa-check"></i><span>Multi-segment &amp; multi-market outbound</span></li>
-                                <li><i class="fas fa-check"></i><span>Bespoke n8n + API cross-connections</span></li>
-                                <li><i class="fas fa-check"></i><span>Dedicated growth &amp; deliverability architect</span></li>
-                            </ul>
-                        </div>
-                        <a href="contact.html?plan=Growth%20Consulting" class="btn-cyber-outline" style="width: 100%;">Book Custom Briefing</a>
-                    </article>
-                </div>
-
-                <!-- Interactive Membership FAQ -->
-                <div class="content-block">
-                    <h2 class="block-title">Membership &amp; Strategy FAQ</h2>
-                    <p class="block-sub">How we protect your main domain, automate your stack with n8n, and handle everything end-to-end.</p>
+                <!-- FAQ -->
+                <div style="margin-top: 0.75rem;">
+                    <span class="panel-badge">BILLING &amp; ONBOARDING FAQ</span>
+                    <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin: 0.35rem 0 1rem;">Common Questions</h2>
                     <div class="faq-list">
                         <div class="faq-item open">
                             <button type="button" class="faq-question">
-                                <span>Will cold email outreach put our main company domain or email at risk?</span>
+                                <span>Are memberships locked into rigid annual contracts?</span>
                                 <i class="fas fa-plus"></i>
                             </button>
                             <div class="faq-answer">
-                                Never. All cold email runs on completely separate, replaceable domains and isolated cloud tenants with strict link containment—so your primary website and employee email reputation stay 100% protected.
+                                No. Our Monthly Growth Membership is built to stay flexible so scaling businesses can adjust volume, add new regions, or expand automation scope month to month.
                             </div>
                         </div>
                         <div class="faq-item">
                             <button type="button" class="faq-question">
-                                <span>Do we need to set up domains, DNS, warm-up, or n8n workflows ourselves?</span>
+                                <span>How is pricing determined for a custom engagement?</span>
                                 <i class="fas fa-plus"></i>
                             </button>
                             <div class="faq-answer">
-                                No—we handle it all for you. Xarwis manages domain registration, SPF/DKIM/DMARC alignment, gradual warm-up ramps, scraping, LinkedIn/email outreach, n8n workflow wiring, and ongoing deliverability monitoring.
+                                Pricing scales with your active target markets, outreach volume, and the number of workflow integrations required. After a short discovery call, we provide a clear flat monthly quote.
                             </div>
                         </div>
                         <div class="faq-item">
                             <button type="button" class="faq-question">
-                                <span>How does your n8n AI automation connect our tools together?</span>
+                                <span>Where can I get pricing for Xarwis Lab desktop software?</span>
                                 <i class="fas fa-plus"></i>
                             </button>
                             <div class="faq-answer">
-                                We build self-running n8n workflows that bridge your lead scrapers, intent feeds, enrichment tools, AI classifiers, outreach platforms, and CRM—cross-referencing data automatically so nothing falls through the cracks.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <button type="button" class="faq-question">
-                                <span>How do you find leads that actually match our Ideal Customer Profile?</span>
-                                <i class="fas fa-plus"></i>
-                            </button>
-                            <div class="faq-answer">
-                                We build a dedicated lead engine around your ICP using targeted web scraping, intent-based buying signals, and micro-segmented outreach across both cold email and LinkedIn.
+                                Xarwis Lab starts with a 4-day full free trial via the Microsoft Store, followed by flexible 1-month, 3-month, 6-month, 1-year, or custom offline activation plans.
                             </div>
                         </div>
                     </div>
@@ -166,16 +216,17 @@
 
     <footer>
         <div class="container footer-bar">
-            <span>&copy; 2026 Xarwis Growth Solutions &middot; New York, NY</span>
+            <span>&copy; 2026 Xarwis Technology Solutions &middot; New York, NY</span>
             <div class="footer-mini-links">
                 <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
-                <a href="tel:+17184449157">+1 (718) 444-9157</a>
-                <a href="contact.html">Schedule Demo</a>
+                <a href="solutions.html">Services</a>
+                <a href="products.html">Products</a>
+                <a href="contact.html">Contact</a>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/bg-engine.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/bg-engine.js?v=6"></script>
+    <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

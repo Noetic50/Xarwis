@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "isolated-cold-email-infrastructure",
+    "title": "Why Cold Email Needs Separate Infrastructure (And How Domain Isolation Protects Your Brand)",
+    "category": "Email Marketing",
+    "date": "2026-12-16",
+    "readTime": "4 min read",
+    "summary": "Sending outbound campaigns from your primary company domain puts internal communications, invoices, and password resets at risk. Here is how domain isolation, DNS alignment, and gradual warm-up keep inbox placement healthy.",
+    "sections": [
+      {
+        "heading": "The Core Principle: Disposable Infrastructure, Protected Business",
+        "paragraphs": [
+          "Mailbox providers evaluate sender reputation at three layers simultaneously: the individual mailbox, the sending domain, and the underlying cloud tenant. When a cold outbound campaign runs directly from your primary corporate domain, a single wave of spam reports can damage deliverability for your entire organization.",
+          "At Xarwis, cold outreach always runs on separate, replaceable infrastructure so inbox placement is earned gradually rather than forced."
+        ]
+      },
+      {
+        "heading": "Four Non-Negotiables of Safe Outbound Delivery",
+        "bullets": [
+          "Domain & Tenant Isolation: Provision brand-adjacent sending domains on separate workspace environments with zero redirects or analytics scripts pointing back to your main website.",
+          "Cryptographic Authentication: Publish aligned SPF, 2048-bit DKIM, and DMARC records on every sending domain before warm-up begins.",
+          "Gradual Multi-Week Warm-Up: Scale outreach horizontally by adding warmed domains and mailboxes rather than pushing per-inbox volume caps.",
+          "Plain-Text & List Hygiene: Verify every address before sending, strip heavy HTML and tracking pixels, and suppress opt-outs globally in real time."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "icp-lead-engine-apollo-clay-crm",
+    "title": "Building an ICP Lead Generation Engine With Apollo, Clay, ZoomInfo & CRM Tracking",
+    "category": "Business Development",
+    "date": "2026-12-14",
+    "readTime": "5 min read",
+    "summary": "Static contact lists go stale fast. Learn how modern B2B revenue teams combine multi-provider waterfall enrichment, live buying signals, omnichannel outreach, and strict HubSpot/Zoho CRM governance.",
+    "sections": [
+      {
+        "heading": "Why Single-Database Prospecting Falls Short",
+        "paragraphs": [
+          "Even the largest B2B contact databases carry incomplete coverage in niche verticals and fast-moving teams. Pulling raw exports from one provider and blasting generic templates leads to high bounce rates and missed decision-makers.",
+          "A resilient End-to-End Business Development engine treats data sourcing as a multi-step intelligence pipeline rather than a static spreadsheet."
+        ]
+      },
+      {
+        "heading": "The Four-Layer Outbound Stack",
+        "bullets": [
+          "ICP Definition First: Lock down firmographics, tech stacks, hiring velocity, and buyer personas before sourcing accounts.",
+          "Waterfall Enrichment: Pull baseline records from Apollo.io and ZoomInfo, fill local gaps with Google scraping, and cascade through Clay enrichment APIs to maximize verified contact coverage.",
+          "Omnichannel Execution: Coordinate plain-text email sequences, LinkedIn connection/InMail outreach, and authority content marketing assets.",
+          "CRM Accountability: Sync every account, touchpoint, and pipeline attribution tag cleanly into HubSpot or Zoho CRM so nothing slips through the cracks."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "n8n-autonomous-bd-email-automation",
+    "title": "How n8n Connects Lead Scrapers, AI Agents, and CRMs Into a Self-Running Engine",
+    "category": "AI Automation",
+    "date": "2026-12-10",
+    "readTime": "4 min read",
+    "summary": "Manual CSV exports slow down sales teams. Discover how n8n workflows bridge data extraction, AI lead scoring, outreach sequences, and CRM updates automatically 24/7.",
+    "sections": [
+      {
+        "heading": "Eliminating Manual Handoffs Across Your Stack",
+        "paragraphs": [
+          "Most B2B teams already pay for great tools—scrapers, enrichment APIs, email sequencers, LinkedIn workflows, and CRMs—but waste hours every week moving CSVs between them.",
+          "Using n8n, we wire those platforms together into a single event-driven nervous system that enriches, qualifies, routes, and updates records on its own."
+        ]
+      },
+      {
+        "heading": "What an Autonomous n8n Revenue Loop Handles",
+        "bullets": [
+          "Real-Time Ingestion: Captures form submissions, webhook events, and scheduled scraping batches automatically.",
+          "AI Enrichment & Triage: LLM nodes summarize company context, score ICP fit, and classify inbound replies as interested, referral, or opt-out.",
+          "Smart Conditional Routing: Directs enterprise accounts to senior account executives while enrolling mid-market prospects into automated sequences.",
+          "Self-Hosted Control: Deployable on private infrastructure to preserve data privacy and avoid steep per-task SaaS automation markups."
+        ]
+      }
+    ]
+  }
+]

@@ -1,9 +1,16 @@
 /**
- * XARWIS // LIGHTWEIGHT MULTI-PAGE INTERACTIVITY CONTROLLER
+ * XARWIS // MULTI-PAGE INTERACTIVITY, DELAYED CTA & LEAD RELAY CONTROLLER
  */
 
 (function () {
     'use strict';
+
+    /**
+     * Paste your deployed Cloudflare Worker URL here once set up
+     * (see SETUP_PRIVATE_GITHUB_LEADS.md) to save form submissions directly
+     * into a private GitHub repository folder that only you can view.
+     */
+    const LEAD_RELAY_ENDPOINT = '';
 
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -19,69 +26,61 @@
         let ty = window.innerHeight * 0.5;
         let rx = tx;
         let ry = ty;
+        let ringRaf = 0;
+
+        function followRing() {
+            rx += (tx - rx) * 0.28;
+            ry += (ty - ry) * 0.28;
+            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+            if (Math.abs(tx - rx) > 0.35 || Math.abs(ty - ry) > 0.35) {
+                ringRaf = requestAnimationFrame(followRing);
+            } else {
+                ring.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
+                ringRaf = 0;
+            }
+        }
 
         window.addEventListener('pointermove', (e) => {
             tx = e.clientX;
             ty = e.clientY;
-            dot.style.left = `${tx}px`;
-            dot.style.top = `${ty}px`;
+            dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
+            if (!ringRaf) ringRaf = requestAnimationFrame(followRing);
         }, { passive: true });
 
         window.addEventListener('pointerdown', () => document.body.classList.add('cursor-down'));
         window.addEventListener('pointerup', () => document.body.classList.remove('cursor-down'));
 
+        const hoverSel = 'a, button, .holo-card, .hud-mode-btn, .faq-question, input, select, textarea';
         document.addEventListener('mouseover', (e) => {
-            if (e.target.closest('a, button, .holo-card, .engine-tab, .hud-mode-btn, .faq-question, input, select, textarea')) {
-                document.body.classList.add('cursor-hover');
-            }
+            if (e.target.closest(hoverSel)) document.body.classList.add('cursor-hover');
         });
         document.addEventListener('mouseout', (e) => {
-            if (e.target.closest('a, button, .holo-card, .engine-tab, .hud-mode-btn, .faq-question, input, select, textarea')) {
-                document.body.classList.remove('cursor-hover');
-            }
+            if (e.target.closest(hoverSel)) document.body.classList.remove('cursor-hover');
         });
-
-        function followRing() {
-            rx += (tx - rx) * 0.22;
-            ry += (ty - ry) * 0.22;
-            ring.style.left = `${rx}px`;
-            ring.style.top = `${ry}px`;
-            requestAnimationFrame(followRing);
-        }
-        requestAnimationFrame(followRing);
     }
 
     /* ======================================================================
-       2. HOLOGRAPHIC CARD SPOTLIGHT + 3D TILT + HERO CORE PARALLAX
+       2. LIGHTWEIGHT HOLOGRAPHIC CARD SPOTLIGHT (Zero Layout Thrash)
        ====================================================================== */
     if (isFinePointer) {
         document.querySelectorAll('.holo-card').forEach((card) => {
-            const enableTilt = card.hasAttribute('data-tilt');
+            let pending = false;
+            let cx = 0;
+            let cy = 0;
             card.addEventListener('pointermove', (e) => {
                 const r = card.getBoundingClientRect();
-                const x = e.clientX - r.left;
-                const y = e.clientY - r.top;
-                card.style.setProperty('--card-x', `${x}px`);
-                card.style.setProperty('--card-y', `${y}px`);
-                if (enableTilt) {
-                    const rx = ((y / r.height) - 0.5) * -7;
-                    const ry = ((x / r.width) - 0.5) * 7;
-                    card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+                cx = e.clientX - r.left;
+                cy = e.clientY - r.top;
+                if (!pending) {
+                    pending = true;
+                    requestAnimationFrame(() => {
+                        card.style.setProperty('--card-x', `${cx}px`);
+                        card.style.setProperty('--card-y', `${cy}px`);
+                        pending = false;
+                    });
                 }
-            });
-            card.addEventListener('pointerleave', () => {
-                if (enableTilt) card.style.transform = '';
-            });
-        });
-
-        const holoCore = document.getElementById('holo-core-wrapper');
-        if (holoCore) {
-            window.addEventListener('pointermove', (e) => {
-                const nx = (e.clientX / window.innerWidth) - 0.5;
-                const ny = (e.clientY / window.innerHeight) - 0.5;
-                holoCore.style.transform = `rotateX(${(-ny * 14).toFixed(2)}deg) rotateY(${(nx * 16).toFixed(2)}deg)`;
             }, { passive: true });
-        }
+        });
     }
 
     /* ======================================================================
@@ -91,7 +90,7 @@
     document.querySelectorAll('[data-scramble]').forEach((el) => {
         const target = el.textContent.trim();
         const start = performance.now();
-        const dur = 650;
+        const dur = 600;
         function step(now) {
             const p = Math.min(1, (now - start) / dur);
             const rev = Math.floor(p * target.length);
@@ -113,7 +112,7 @@
         const prefix = el.dataset.prefix || '';
         const suffix = el.dataset.suffix || '';
         const start = performance.now();
-        const dur = 1100;
+        const dur = 1000;
         function tick(now) {
             const t = Math.min(1, (now - start) / dur);
             const eased = 1 - Math.pow(1 - t, 3);
@@ -133,121 +132,38 @@
     }
 
     /* ======================================================================
-       5. LIVE HERO TELEMETRY LOG (Home Page)
+       5. DELAYED SERVICE INQUIRY PROMPT (Displays after a few seconds)
        ====================================================================== */
-    const terminalLog = document.getElementById('hero-terminal-log');
-    if (terminalLog) {
-        const entries = [
-            '<span class="hl">[N8N-ENGINE]</span> Scraped ICP + Intent synced to CRM &rarr; <span class="ok">Auto-Enriched</span>',
-            '<span class="hl">[OUTBOUND]</span> LinkedIn + Email cadence active &rarr; <span class="ok">Demo Booked</span>',
-            '<span class="hl">[MAIL-SHIELD]</span> Isolated domain &amp; DMARC verified &rarr; <span class="ok">Inbox Placed</span>',
-            '<span class="hl">[AI-FLOW]</span> Cross-platform trigger fired &rarr; <span class="ok">24/7 Autonomous</span>'
-        ];
-        let idx = 0;
-        setInterval(() => {
-            idx = (idx + 1) % entries.length;
-            terminalLog.innerHTML = entries[idx];
-        }, 3000);
-    }
+    const isContactPage = window.location.pathname.toLowerCase().includes('contact');
+    if (!isContactPage && sessionStorage.getItem('xarwis_prompt_dismissed') !== '1') {
+        const toast = document.createElement('aside');
+        toast.className = 'lead-prompt-toast';
+        toast.setAttribute('aria-label', 'Service Inquiry Prompt');
+        toast.innerHTML = `
+            <div class="lead-prompt-head">
+                <span class="lead-prompt-badge"><span class="live-dot"></span><span>QUICK CONNECT</span></span>
+                <button type="button" class="lead-prompt-close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
+            </div>
+            <p>Interested in any of these services? Click below to fill out our quick contact form.</p>
+            <a href="contact.html" class="lead-prompt-link">
+                <span>Fill Contact Form</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        `;
+        document.body.appendChild(toast);
 
-    /* ======================================================================
-       6. INTERACTIVE ENGINE CONSOLE TABS (Solutions Page)
-       ====================================================================== */
-    const engineTitle = document.getElementById('engine-title');
-    if (engineTitle) {
-        const ENGINE_DATA = {
-            bd: {
-                title: 'Full-Stack ICP Lead Generation Engine',
-                desc: 'We architect a complete outbound setup built around your exact Ideal Customer Profile—combining targeted scraping, real-time intent signals, cold email, and LinkedIn outreach into one cohesive pipeline.',
-                checks: [
-                    'Custom ICP mapping with automated web scraping & enrichment',
-                    'Intent-based triggers to reach prospects actively in-market',
-                    'Coordinated LinkedIn outreach + cold email outbound setup'
-                ],
-                nodes: [
-                    { icon: 'fa-crosshairs', label: 'ICP Model' },
-                    { icon: 'fa-spider', label: 'Scrape + Intent' },
-                    { icon: 'fa-share-nodes', label: 'LinkedIn + Mail' },
-                    { icon: 'fa-calendar-check', label: 'Booked SQLs' }
-                ],
-                stats: [
-                    { val: 'ICP-FIT', label: 'Precision Lists' },
-                    { val: 'OMNI', label: 'Email + LinkedIn' },
-                    { val: '100%', label: 'Done-For-You' }
-                ]
-            },
-            ai: {
-                title: 'Autonomous n8n & AI Automation Engine',
-                desc: 'Built on n8n and intelligent AI agents to create a self-running revenue engine—cross-connecting data between scrapers, enrichment APIs, outreach tools, calendars, and your CRM automatically.',
-                checks: [
-                    'Custom n8n workflows that run autonomously 24/7',
-                    'Cross-system data sync connecting scrapers, AI & CRM',
-                    'AI lead scoring, reply triage, and instant calendar routing'
-                ],
-                nodes: [
-                    { icon: 'fa-bolt', label: 'Trigger' },
-                    { icon: 'fa-diagram-project', label: 'n8n Router' },
-                    { icon: 'fa-brain', label: 'AI Enrich' },
-                    { icon: 'fa-database', label: 'CRM Sync' }
-                ],
-                stats: [
-                    { val: 'n8n', label: 'Self-Running Core' },
-                    { val: '24/7', label: 'Zero Manual Work' },
-                    { val: 'SYNC', label: 'Cross-Data Flow' }
-                ]
-            },
-            email: {
-                title: 'Isolated Cold Email Infrastructure (Managed End-to-End)',
-                desc: 'We handle everything from separate lookalike domains and multi-provider DNS alignment to gradual warm-up, micro-segmented personalization, and proactive domain rotation—protecting your main brand.',
-                checks: [
-                    'Separate, replaceable domains & isolated workspace tenants',
-                    'Full SPF, DKIM, DMARC alignment & gradual warm-up ramps',
-                    'Daily health monitoring & clean domain retirement when needed'
-                ],
-                nodes: [
-                    { icon: 'fa-shield-halved', label: 'Isolated Infra' },
-                    { icon: 'fa-fire-flame-curved', label: 'Gradual Warmup' },
-                    { icon: 'fa-paper-plane', label: 'Micro-Segment' },
-                    { icon: 'fa-rotate', label: 'Auto-Protect' }
-                ],
-                stats: [
-                    { val: 'ZERO', label: 'Main Domain Risk' },
-                    { val: 'FULL', label: 'DNS Alignment' },
-                    { val: '24/7', label: 'Inbox Monitoring' }
-                ]
-            }
-        };
-
-        const engineDesc = document.getElementById('engine-desc');
-        const engineList = document.getElementById('engine-checklist');
-        const engineFlow = document.getElementById('engine-flow');
-        const engineStats = document.getElementById('engine-stats');
-
-        function renderEngine(key) {
-            const d = ENGINE_DATA[key];
-            if (!d) return;
-            engineTitle.textContent = d.title;
-            engineDesc.textContent = d.desc;
-            engineList.innerHTML = d.checks.map((c) => `<li><i class="fas fa-check-circle"></i><span>${c}</span></li>`).join('');
-            engineFlow.innerHTML = d.nodes.map((n, i) => `
-                <div class="pipe-node"><i class="fas ${n.icon}"></i><span>${n.label}</span></div>
-                ${i < d.nodes.length - 1 ? '<div class="pipe-connector"></div>' : ''}
-            `).join('');
-            engineStats.innerHTML = d.stats.map((s) => `<div class="engine-stat"><strong>${s.val}</strong><span>${s.label}</span></div>`).join('');
-        }
-
-        document.querySelectorAll('.engine-tab').forEach((tab) => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.engine-tab').forEach((t) => t.classList.remove('active'));
-                tab.classList.add('active');
-                renderEngine(tab.dataset.engine);
-            });
+        toast.querySelector('.lead-prompt-close').addEventListener('click', () => {
+            toast.classList.remove('visible');
+            sessionStorage.setItem('xarwis_prompt_dismissed', '1');
         });
-        renderEngine('bd');
+
+        setTimeout(() => {
+            toast.classList.add('visible');
+        }, 4500);
     }
 
     /* ======================================================================
-       7. CONTACT FORM HANDLER (Contact Page)
+       6. CONTACT FORM SUBMISSION (Private GitHub Relay + Mailto Fallback)
        ====================================================================== */
     const contactForm = document.getElementById('xarwis-contact-form');
     if (contactForm) {
@@ -262,24 +178,75 @@
             });
         }
 
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const name = document.getElementById('contact-name')?.value.trim();
-            const email = document.getElementById('contact-email')?.value.trim();
-            const company = document.getElementById('contact-company')?.value.trim();
-            const service = selectEl?.value || 'Growth Solutions';
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const statusEl = document.getElementById('form-status-msg');
+            const name = document.getElementById('contact-name')?.value.trim() || '';
+            const email = document.getElementById('contact-email')?.value.trim() || '';
+            const company = document.getElementById('contact-company')?.value.trim() || '';
+            const service = selectEl?.value || 'General Inquiry';
+            const notes = document.getElementById('contact-notes')?.value.trim() || '';
 
+            const payload = {
+                name,
+                email,
+                company,
+                service,
+                notes,
+                submittedAt: new Date().toISOString(),
+                source: window.location.href
+            };
+
+            const mailSubject = encodeURIComponent(`[Xarwis Inquiry] ${service} — ${company || name}`);
+            const mailBody = encodeURIComponent(
+                `Name: ${name}\nWork Email: ${email}\nCompany: ${company || 'N/A'}\nService: ${service}\nDetails: ${notes || 'N/A'}`
+            );
+            const mailtoUrl = `mailto:info@Xarwis.com?subject=${mailSubject}&body=${mailBody}`;
+
+            if (LEAD_RELAY_ENDPOINT) {
+                try {
+                    if (submitBtn) submitBtn.disabled = true;
+                    if (statusEl) statusEl.textContent = 'Transmitting securely to private repository...';
+
+                    const res = await fetch(LEAD_RELAY_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                    contactForm.style.display = 'none';
+                    document.getElementById('form-success')?.classList.add('active');
+                    const detailEl = document.getElementById('form-success-detail');
+                    if (detailEl) {
+                        detailEl.textContent = `Submission saved for ${name}${company ? ` (${company})` : ''} — ${service}. Our team will follow up at ${email}.`;
+                    }
+                    return;
+                } catch (err) {
+                    if (statusEl) {
+                        statusEl.textContent = 'Relay unavailable right now — use the direct email option below.';
+                    }
+                } finally {
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            }
+
+            // Fallback when private GitHub relay endpoint is not yet connected
             contactForm.style.display = 'none';
-            const successBox = document.getElementById('form-success');
+            document.getElementById('form-success')?.classList.add('active');
             const detailEl = document.getElementById('form-success-detail');
-            if (successBox) successBox.classList.add('active');
+            const mailLink = document.getElementById('form-direct-mail');
+            if (mailLink) mailLink.setAttribute('href', mailtoUrl);
             if (detailEl) {
-                detailEl.textContent = `Request logged for ${name || 'your team'}${company ? ` (${company})` : ''} — ${service}. Our New York team will follow up at ${email} or via info@Xarwis.com.`;
+                detailEl.textContent = `Prepared inquiry for ${name}${company ? ` (${company})` : ''} — ${service}. Click below to send directly to info@Xarwis.com (or connect your private GitHub relay in assets/js/main.js).`;
             }
         });
     }
+
     /* ======================================================================
-       8. INTERACTIVE FAQ ACCORDION (Pricing Page)
+       7. INTERACTIVE FAQ ACCORDION (Pricing Page)
        ====================================================================== */
     document.querySelectorAll('.faq-question').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -290,4 +257,157 @@
             if (!wasOpen) item.classList.add('open');
         });
     });
+    /* ======================================================================
+       8. BLOG DIRECTORY & ARTICLE READER (blog.html + posts/posts.json)
+       ====================================================================== */
+    const blogFeed = document.getElementById('blog-feed');
+    if (blogFeed) {
+        const filterBar = document.getElementById('blog-filter-bar');
+        const params = new URLSearchParams(window.location.search);
+        const activeSlug = params.get('post');
+        let allPosts = [];
+
+        function makeEl(tag, className, text) {
+            const el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function renderPostList(category) {
+            blogFeed.innerHTML = '';
+            const items = category === 'All'
+                ? allPosts
+                : allPosts.filter((p) => p.category === category);
+
+            if (!items.length) {
+                const empty = makeEl('div', 'holo-card linear-block');
+                empty.appendChild(makeEl('p', '', 'No articles published in this category yet.'));
+                blogFeed.appendChild(empty);
+                return;
+            }
+
+            items.forEach((post, index) => {
+                const card = makeEl('a', 'holo-card expand-card');
+                card.href = `blog.html?post=${encodeURIComponent(post.slug)}`;
+
+                const meta = makeEl('div', 'blog-meta-row');
+                meta.appendChild(makeEl('span', 'blog-tag', post.category));
+                meta.appendChild(makeEl('span', '', post.date));
+                meta.appendChild(makeEl('span', '', post.readTime || '4 min read'));
+
+                const title = makeEl('h3', '', `${String(index + 1).padStart(2, '0')} // ${post.title}`);
+                title.style.marginTop = '0.65rem';
+
+                const summary = makeEl('p', '', post.summary);
+
+                const ctaRow = makeEl('div', 'expand-cta-row');
+                ctaRow.appendChild(makeEl('span', '', 'READ FULL ARTICLE'));
+                const icon = makeEl('i', 'fas fa-arrow-right');
+                ctaRow.appendChild(icon);
+
+                card.appendChild(meta);
+                card.appendChild(title);
+                card.appendChild(summary);
+                card.appendChild(ctaRow);
+                blogFeed.appendChild(card);
+            });
+        }
+
+        function renderSinglePost(post) {
+            if (filterBar) filterBar.style.display = 'none';
+            blogFeed.innerHTML = '';
+
+            const backWrap = makeEl('div', 'breadcrumb-trail');
+            const backLink = makeEl('a', '', '← Back to All Articles');
+            backLink.href = 'blog.html';
+            backWrap.appendChild(backLink);
+            blogFeed.appendChild(backWrap);
+
+            const article = makeEl('article', 'holo-card linear-block');
+            const meta = makeEl('div', 'blog-meta-row');
+            meta.appendChild(makeEl('span', 'blog-tag', post.category));
+            meta.appendChild(makeEl('span', '', post.date));
+            meta.appendChild(makeEl('span', '', post.readTime || '4 min read'));
+            article.appendChild(meta);
+
+            const h2 = makeEl('h2', '', post.title);
+            h2.style.fontSize = 'clamp(1.6rem, 3vw, 2.2rem)';
+            article.appendChild(h2);
+
+            const lead = makeEl('p', '', post.summary);
+            lead.style.color = '#e2e8f0';
+            article.appendChild(lead);
+
+            const body = makeEl('div', 'blog-article-body');
+            (post.sections || []).forEach((sec) => {
+                if (sec.heading) body.appendChild(makeEl('h2', '', sec.heading));
+                (sec.paragraphs || []).forEach((pText) => {
+                    body.appendChild(makeEl('p', '', pText));
+                });
+                if (sec.bullets && sec.bullets.length) {
+                    const ul = document.createElement('ul');
+                    sec.bullets.forEach((bText) => {
+                        const li = document.createElement('li');
+                        const check = makeEl('i', 'fas fa-check-circle');
+                        li.appendChild(check);
+                        li.appendChild(makeEl('span', '', bText));
+                        ul.appendChild(li);
+                    });
+                    body.appendChild(ul);
+                }
+            });
+            article.appendChild(body);
+
+            const ctaRow = makeEl('div', 'cta-row');
+            const contactBtn = makeEl('a', 'btn-cyber');
+            contactBtn.href = 'contact.html';
+            contactBtn.textContent = 'Discuss This With Xarwis →';
+            const allBtn = makeEl('a', 'btn-cyber-outline');
+            allBtn.href = 'blog.html';
+            allBtn.textContent = 'All Blog Posts';
+            ctaRow.appendChild(contactBtn);
+            ctaRow.appendChild(allBtn);
+            article.appendChild(ctaRow);
+
+            blogFeed.appendChild(article);
+            document.title = `${post.title} | Xarwis Blog`;
+        }
+
+        fetch('posts/posts.json?v=6')
+            .then((r) => {
+                if (!r.ok) throw new Error(`HTTP ${r.status}`);
+                return r.json();
+            })
+            .then((posts) => {
+                allPosts = Array.isArray(posts)
+                    ? posts.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+                    : [];
+
+                if (activeSlug) {
+                    const match = allPosts.find((p) => p.slug === activeSlug);
+                    if (match) {
+                        renderSinglePost(match);
+                        return;
+                    }
+                }
+                renderPostList('All');
+            })
+            .catch(() => {
+                blogFeed.innerHTML = '';
+                const errCard = makeEl('div', 'holo-card linear-block');
+                errCard.appendChild(makeEl('p', '', 'Unable to load articles right now. Make sure you are viewing via http:// or https:// (e.g. GitHub Pages or localhost).'));
+                blogFeed.appendChild(errCard);
+            });
+
+        if (filterBar) {
+            filterBar.querySelectorAll('.blog-filter-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    filterBar.querySelectorAll('.blog-filter-btn').forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderPostList(btn.dataset.category || 'All');
+                });
+            });
+        }
+    }
 })();

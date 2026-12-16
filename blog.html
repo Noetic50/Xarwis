@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog &amp; Insights | Xarwis</title>
+    <meta name="description" content="Articles and engineering notes from Xarwis on B2B Business Development, Cold Email Deliverability, n8n AI Automation, and Xarwis Lab.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6">
+    <link rel="canonical" href="https://xarwis.com/blog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Blog &amp; Insights | Xarwis">
+    <meta property="og:description" content="Articles and engineering notes from Xarwis on B2B Business Development, Cold Email Deliverability, n8n AI Automation, and Xarwis Lab.">
+    <meta property="og:url" content="https://xarwis.com/blog.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
+</head>
+<body>
+    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
+    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hud-dock" aria-label="Background Cursor Physics">
+        <div class="hud-coords">
+            <span class="live-dot"></span>
+            <span id="hud-coords-readout">X:0512 Y:0384</span>
+        </div>
+        <div class="hud-mode-group">
+            <span>FIELD:</span>
+            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
+            <div class="brand-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                </svg>
+            </div>
+            <div class="brand-wordmark">
+                <span class="brand-name">XARWIS</span>
+                <span class="brand-tag">TECH.OS // NY</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Overview</a>
+            <div class="nav-item">
+                <a href="solutions.html" class="nav-link nav-link-has-menu">
+                    <span>Services</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="service-bd.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-crosshairs"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>End-to-End Business Development</strong>
+                            <span>ICP, Apollo/Clay/ZoomInfo, LinkedIn &amp; CRM tracking</span>
+                        </div>
+                    </a>
+                    <a href="service-email.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Email Marketing</strong>
+                            <span>Isolated domains, SPF/DKIM/DMARC &amp; warm-up</span>
+                        </div>
+                    </a>
+                    <a href="service-ai.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-diagram-project"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>AI Automation</strong>
+                            <span>n8n workflows, API bridges &amp; CRM auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-link-has-menu">
+                    <span>Products</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Xarwis Lab</strong>
+                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="process.html" class="nav-link">How It Works</a>
+            <a href="results.html" class="nav-link">Results</a>
+            <a href="blog.html" class="nav-link active">Blog</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="contact.html" class="btn-cyber btn-cyber-sm"><span>Get Started</span><i class="fas fa-arrow-right"></i></a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="linear-flow" id="blog-root">
+                <div>
+                    <div class="cyber-eyebrow"><i class="fas fa-newspaper"></i><span data-scramble>XARWIS INSIGHTS // BLOG</span></div>
+                    <h1 class="page-title">Field Notes &amp; <span class="text-gradient">Playbooks</span></h1>
+                    <p class="page-subtitle">Practical breakdowns on ICP outbound systems, email deliverability engineering, n8n AI automation, and offline clinical software.</p>
+                </div>
+
+                <div class="blog-filter-bar" id="blog-filter-bar" role="group" aria-label="Filter articles by category">
+                    <button type="button" class="blog-filter-btn active" data-category="All">All Posts</button>
+                    <button type="button" class="blog-filter-btn" data-category="Business Development">Business Development</button>
+                    <button type="button" class="blog-filter-btn" data-category="Email Marketing">Email Marketing</button>
+                    <button type="button" class="blog-filter-btn" data-category="AI Automation">AI Automation</button>
+                    <button type="button" class="blog-filter-btn" data-category="Xarwis Lab">Xarwis Lab</button>
+                </div>
+
+                <!-- Linear Post List or Single Article Reader rendered by main.js -->
+                <div id="blog-feed" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="holo-card linear-block">
+                        <p>Loading articles...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bar">
+            <span>&copy; 2026 Xarwis Technology Solutions &middot; New York, NY</span>
+            <div class="footer-mini-links">
+                <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
+                <a href="solutions.html">Services</a>
+                <a href="products.html">Products</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bg-engine.js?v=6"></script>
+    <script src="assets/js/main.js?v=6"></script>
+</body>
+</html>

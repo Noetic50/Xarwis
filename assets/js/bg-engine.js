@@ -1,9 +1,10 @@
 /**
- * XARWIS // LIGHTWEIGHT 60FPS CURSOR-REACTIVE BACKGROUND ENGINE
- * Single-Canvas Architecture:
- * - Cursor-reactive flowing cybernetic wave ribbons
- * - Smooth cursor energy aura & grid spotlight sync
- * - Interactive neural mesh with ATTRACT / VORTEX / WARP physics + click shockwaves
+ * XARWIS // ULTRA-LIGHTWEIGHT CURSOR-REACTIVE BACKGROUND ENGINE
+ * Engineered for silent laptop thermals & zero lag:
+ * - DPR=1 canvas scaling (4x fewer pixels on HiDPI screens)
+ * - 30 FPS smart frame limiter + automatic pause when tab is hidden
+ * - Pre-rendered cursor aura sprite (zero per-frame gradient allocation)
+ * - Zero DOM/CSS-variable mutations inside the render loop
  */
 
 (function () {
@@ -14,8 +15,8 @@
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const root = document.documentElement;
     const coordEl = document.getElementById('hud-coords-readout');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const state = {
         w: window.innerWidth,
@@ -28,15 +29,32 @@
         velY: 0,
         mode: localStorage.getItem('xarwis_bg_mode') || 'attract',
         time: 0,
-        pointerActive: false
+        pointerActive: false,
+        rafId: 0
     };
 
     const PALETTE = [
-        '0, 240, 255',    // Electric Cyan
-        '56, 189, 248',   // Sky Cyan
-        '139, 92, 246',   // Plasma Violet
-        '217, 70, 239'    // Cyber Magenta
+        '0, 240, 255',
+        '56, 189, 248',
+        '139, 92, 246',
+        '217, 70, 239'
     ];
+
+    // Pre-render the radial cursor glow once onto a small offscreen canvas
+    const auraSize = 440;
+    const auraHalf = auraSize * 0.5;
+    const auraSprite = document.createElement('canvas');
+    auraSprite.width = auraSize;
+    auraSprite.height = auraSize;
+    const auraCtx = auraSprite.getContext('2d');
+    if (auraCtx) {
+        const g = auraCtx.createRadialGradient(auraHalf, auraHalf, 0, auraHalf, auraHalf, auraHalf);
+        g.addColorStop(0, 'rgba(0, 240, 255, 0.11)');
+        g.addColorStop(0.45, 'rgba(139, 92, 246, 0.05)');
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        auraCtx.fillStyle = g;
+        auraCtx.fillRect(0, 0, auraSize, auraSize);
+    }
 
     let particles = [];
     let shockwaves = [];
@@ -56,7 +74,7 @@
             state.mode = m;
             localStorage.setItem('xarwis_bg_mode', m);
             syncModeButtons();
-            shockwaves.push({ x: state.w * 0.5, y: state.h * 0.5, r: 8, a: 0.8 });
+            shockwaves.push({ x: state.w * 0.5, y: state.h * 0.5, r: 8, a: 0.75 });
         });
     });
 
@@ -70,18 +88,17 @@
     }, { passive: true });
 
     window.addEventListener('pointerdown', (e) => {
-        shockwaves.push({ x: e.clientX, y: e.clientY, r: 6, a: 0.85 });
+        shockwaves.push({ x: e.clientX, y: e.clientY, r: 6, a: 0.75 });
     }, { passive: true });
 
     function resize() {
         state.w = window.innerWidth;
         state.h = window.innerHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        canvas.width = Math.floor(state.w * dpr);
-        canvas.height = Math.floor(state.h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Render at native 1x resolution so HiDPI laptops don't render 4x pixels
+        canvas.width = state.w;
+        canvas.height = state.h;
 
-        const count = Math.min(68, Math.max(32, Math.floor((state.w * state.h) / 24000)));
+        const count = Math.min(36, Math.max(20, Math.floor((state.w * state.h) / 42000)));
         particles = Array.from({ length: count }, () => ({
             x: Math.random() * state.w,
             y: Math.random() * state.h,
@@ -89,7 +106,7 @@
             vy: (Math.random() - 0.5) * 0.55,
             bvx: (Math.random() - 0.5) * 0.45,
             bvy: (Math.random() - 0.5) * 0.45,
-            size: 1.4 + Math.random() * 1.8,
+            size: 1.5 + Math.random() * 1.6,
             rgb: PALETTE[Math.floor(Math.random() * PALETTE.length)]
         }));
     }
@@ -98,119 +115,120 @@
         const { w, h, smoothX, smoothY, time } = state;
         const nx = smoothX / Math.max(1, w);
         const ny = smoothY / Math.max(1, h);
-        const speedBoost = Math.min(1.5, Math.hypot(state.velX, state.velY) * 0.04);
+        const speedBoost = Math.min(1.2, Math.hypot(state.velX, state.velY) * 0.035);
+        const colors = [
+            'rgba(0, 240, 255, 0.13)',
+            'rgba(139, 92, 246, 0.11)',
+            'rgba(217, 70, 239, 0.08)'
+        ];
 
+        ctx.lineWidth = 1.4;
         for (let band = 0; band < 3; band++) {
             const baseY = h * (0.28 + band * 0.22);
-            const amp = 26 + band * 14 + speedBoost * 22;
+            const amp = 24 + band * 12 + speedBoost * 18;
             const freq = 0.0045 + band * 0.0014;
-            const phase = time * (0.9 + band * 0.35) + nx * 2.2;
+            const phase = time * (0.85 + band * 0.3) + nx * 2.0;
 
             ctx.beginPath();
-            const step = 36;
+            const step = 68;
             for (let x = 0; x <= w + step; x += step) {
                 const distToCursor = Math.abs(x - smoothX);
-                const cursorPull = Math.exp(-distToCursor * 0.0038) * (smoothY - baseY) * 0.28;
-                const y = baseY + Math.sin(x * freq + phase) * amp + cursorPull * (0.6 + ny * 0.4);
+                const cursorPull = distToCursor < 420
+                    ? Math.exp(-distToCursor * 0.0045) * (smoothY - baseY) * 0.26 * (0.6 + ny * 0.4)
+                    : 0;
+                const y = baseY + Math.sin(x * freq + phase) * amp + cursorPull;
                 if (x === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
-
-            ctx.strokeStyle = band === 0
-                ? 'rgba(0, 240, 255, 0.14)'
-                : band === 1
-                    ? 'rgba(139, 92, 246, 0.13)'
-                    : 'rgba(217, 70, 239, 0.10)';
-            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = colors[band];
             ctx.stroke();
         }
     }
 
-    let last = performance.now();
+    const FRAME_INTERVAL = 33; // ~30 FPS cap for cool laptop thermals + smooth feel
+    let lastDraw = performance.now();
+
     function tick(now) {
-        const dtMs = Math.min(40, now - last);
-        last = now;
-        state.time += dtMs * 0.001;
+        if (document.hidden) {
+            state.rafId = 0;
+            return;
+        }
+        state.rafId = requestAnimationFrame(tick);
+
+        const delta = now - lastDraw;
+        if (delta < FRAME_INTERVAL) return;
+        lastDraw = now - (delta % FRAME_INTERVAL);
+        state.time += Math.min(0.06, delta * 0.001);
 
         const { w, h } = state;
         if (!state.pointerActive) {
-            state.mouseX = w * (0.5 + Math.cos(state.time * 0.4) * 0.18);
-            state.mouseY = h * (0.42 + Math.sin(state.time * 0.5) * 0.12);
+            state.mouseX = w * (0.5 + Math.cos(state.time * 0.4) * 0.16);
+            state.mouseY = h * (0.42 + Math.sin(state.time * 0.5) * 0.1);
         }
 
         const prevX = state.smoothX;
         const prevY = state.smoothY;
-        state.smoothX += (state.mouseX - state.smoothX) * 0.16;
-        state.smoothY += (state.mouseY - state.smoothY) * 0.16;
+        state.smoothX += (state.mouseX - state.smoothX) * 0.22;
+        state.smoothY += (state.mouseY - state.smoothY) * 0.22;
         state.velX = state.smoothX - prevX;
         state.velY = state.smoothY - prevY;
 
-        root.style.setProperty('--cursor-x', `${state.smoothX.toFixed(1)}px`);
-        root.style.setProperty('--cursor-y', `${state.smoothY.toFixed(1)}px`);
-
         ctx.clearRect(0, 0, w, h);
 
-        // Cursor spotlight aura
-        const aura = ctx.createRadialGradient(state.smoothX, state.smoothY, 0, state.smoothX, state.smoothY, 260);
-        aura.addColorStop(0, 'rgba(0, 240, 255, 0.11)');
-        aura.addColorStop(0.45, 'rgba(139, 92, 246, 0.05)');
-        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = aura;
-        ctx.fillRect(state.smoothX - 260, state.smoothY - 260, 520, 520);
+        // Draw pre-rendered cursor spotlight sprite
+        ctx.drawImage(auraSprite, state.smoothX - auraHalf, state.smoothY - auraHalf);
 
-        // Flowing cursor-reactive wave ribbons
+        // Draw cursor-reactive wave ribbons
         drawWaveRibbons();
 
         const cx = state.smoothX;
         const cy = state.smoothY;
-        const linkSq = 135 * 135;
-        const cursorSq = 210 * 210;
+        const linkSq = 145 * 145;
+        const cursorSq = 215 * 215;
 
-        // Update particles
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
             const dx = cx - p.x;
             const dy = cy - p.y;
             const dSq = dx * dx + dy * dy;
 
-            if (dSq < 250 * 250 && dSq > 4) {
+            if (dSq < 62500 && dSq > 4) {
                 const dist = Math.sqrt(dSq);
                 const force = 1 - dist / 250;
                 if (state.mode === 'attract') {
                     if (dist > 64) {
-                        p.vx += (dx / dist) * force * 0.16;
-                        p.vy += (dy / dist) * force * 0.16;
+                        p.vx += (dx / dist) * force * 0.24;
+                        p.vy += (dy / dist) * force * 0.24;
                     } else {
-                        p.vx += (-dy / dist) * 0.24;
-                        p.vy += (dx / dist) * 0.24;
+                        p.vx += (-dy / dist) * 0.3;
+                        p.vy += (dx / dist) * 0.3;
                     }
-                    p.vx += state.velX * force * 0.015;
-                    p.vy += state.velY * force * 0.015;
+                    p.vx += state.velX * force * 0.02;
+                    p.vy += state.velY * force * 0.02;
                 } else if (state.mode === 'vortex') {
-                    p.vx += (-dy / dist) * force * 0.65;
-                    p.vy += (dx / dist) * force * 0.65;
+                    p.vx += (-dy / dist) * force * 0.82;
+                    p.vy += (dx / dist) * force * 0.82;
                 } else {
-                    p.vx -= (dx / dist) * force * 0.6;
-                    p.vy -= (dy / dist) * force * 0.6;
+                    p.vx -= (dx / dist) * force * 0.78;
+                    p.vy -= (dy / dist) * force * 0.78;
                 }
             }
 
-            // Shockwaves
             for (let s = 0; s < shockwaves.length; s++) {
                 const sw = shockwaves[s];
                 const sdx = p.x - sw.x;
                 const sdy = p.y - sw.y;
                 const sdist = Math.hypot(sdx, sdy);
-                if (Math.abs(sdist - sw.r) < 30 && sdist > 1) {
-                    p.vx += (sdx / sdist) * 1.2;
-                    p.vy += (sdy / sdist) * 1.2;
+                if (Math.abs(sdist - sw.r) < 32 && sdist > 1) {
+                    p.vx += (sdx / sdist) * 1.4;
+                    p.vy += (sdy / sdist) * 1.4;
                 }
             }
 
-            p.vx = p.vx * 0.96 + p.bvx * 0.04;
-            p.vy = p.vy * 0.96 + p.bvy * 0.04;
-            p.x += p.vx;
-            p.y += p.vy;
+            p.vx = p.vx * 0.94 + p.bvx * 0.06;
+            p.vy = p.vy * 0.94 + p.bvy * 0.06;
+            p.x += p.vx * 1.5;
+            p.y += p.vy * 1.5;
 
             if (p.x < -20) p.x = w + 20;
             else if (p.x > w + 20) p.x = -20;
@@ -218,8 +236,7 @@
             else if (p.y > h + 20) p.y = -20;
         }
 
-        // Draw connections
-        ctx.lineWidth = 0.85;
+        ctx.lineWidth = 0.9;
         for (let i = 0; i < particles.length; i++) {
             const a = particles[i];
             const cdx = cx - a.x;
@@ -227,7 +244,7 @@
             const cdSq = cdx * cdx + cdy * cdy;
 
             if (cdSq < cursorSq) {
-                const alpha = (1 - Math.sqrt(cdSq) / 210) * 0.45;
+                const alpha = (1 - Math.sqrt(cdSq) / 215) * 0.48;
                 ctx.strokeStyle = `rgba(0, 240, 255, ${alpha.toFixed(2)})`;
                 ctx.beginPath();
                 ctx.moveTo(cx, cy);
@@ -241,7 +258,7 @@
                 const dy = a.y - b.y;
                 const dSq = dx * dx + dy * dy;
                 if (dSq < linkSq) {
-                    const alpha = (1 - Math.sqrt(dSq) / 135) * 0.22;
+                    const alpha = (1 - Math.sqrt(dSq) / 145) * 0.24;
                     ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(2)})`;
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
@@ -251,20 +268,18 @@
             }
         }
 
-        // Draw nodes
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${p.rgb}, 0.78)`;
+            ctx.fillStyle = `rgba(${p.rgb}, 0.8)`;
             ctx.fill();
         }
 
-        // Draw click shockwaves
         for (let i = shockwaves.length - 1; i >= 0; i--) {
             const sw = shockwaves[i];
-            sw.r += 10;
-            sw.a *= 0.92;
+            sw.r += 14;
+            sw.a *= 0.88;
             if (sw.a < 0.03) {
                 shockwaves.splice(i, 1);
                 continue;
@@ -275,11 +290,19 @@
             ctx.lineWidth = 1.4;
             ctx.stroke();
         }
-
-        requestAnimationFrame(tick);
     }
+
+    function startLoop() {
+        if (reducedMotion || state.rafId) return;
+        lastDraw = performance.now();
+        state.rafId = requestAnimationFrame(tick);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) startLoop();
+    });
 
     resize();
     window.addEventListener('resize', resize);
-    requestAnimationFrame(tick);
+    startLoop();
 })();

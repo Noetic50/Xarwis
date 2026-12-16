@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Marketing &amp; Deliverability | Xarwis</title>
+    <meta name="description" content="Fully managed cold email marketing: domain & tenant isolation, SPF/DKIM/DMARC alignment, gradual warm-up, micro-segmentation, and daily inbox monitoring.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6">
+    <link rel="canonical" href="https://xarwis.com/service-email.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Email Marketing &amp; Deliverability | Xarwis">
+    <meta property="og:description" content="Fully managed cold email marketing: domain & tenant isolation, SPF/DKIM/DMARC alignment, gradual warm-up, micro-segmentation, and daily inbox monitoring.">
+    <meta property="og:url" content="https://xarwis.com/service-email.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Email Marketing and Deliverability Engineering", "provider": {"@type": "Organization", "name": "Xarwis Technology Solutions"}, "serviceType": "Isolated Outbound Email Infrastructure"}</script>
+</head>
+<body>
+    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
+    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hud-dock" aria-label="Background Cursor Physics">
+        <div class="hud-coords">
+            <span class="live-dot"></span>
+            <span id="hud-coords-readout">X:0512 Y:0384</span>
+        </div>
+        <div class="hud-mode-group">
+            <span>FIELD:</span>
+            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
+            <div class="brand-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                </svg>
+            </div>
+            <div class="brand-wordmark">
+                <span class="brand-name">XARWIS</span>
+                <span class="brand-tag">TECH.OS // NY</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Overview</a>
+            <div class="nav-item">
+                <a href="solutions.html" class="nav-link nav-link-has-menu active">
+                    <span>Services</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="service-bd.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-crosshairs"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>End-to-End Business Development</strong>
+                            <span>ICP, Apollo/Clay/ZoomInfo, LinkedIn &amp; CRM tracking</span>
+                        </div>
+                    </a>
+                    <a href="service-email.html" class="nav-dropdown-link active">
+                        <div class="nav-dropdown-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Email Marketing</strong>
+                            <span>Isolated domains, SPF/DKIM/DMARC &amp; warm-up</span>
+                        </div>
+                    </a>
+                    <a href="service-ai.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-diagram-project"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>AI Automation</strong>
+                            <span>n8n workflows, API bridges &amp; CRM auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-link-has-menu">
+                    <span>Products</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Xarwis Lab</strong>
+                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="process.html" class="nav-link">How It Works</a>
+            <a href="results.html" class="nav-link">Results</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="contact.html?plan=Isolated%20Cold%20Email%20Infrastructure" class="btn-cyber btn-cyber-sm"><span>Launch Email Engine</span><i class="fas fa-arrow-right"></i></a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="linear-flow">
+                <div class="breadcrumb-trail">
+                    <a href="solutions.html">Services</a>
+                    <span>/</span>
+                    <span>Email Marketing</span>
+                </div>
+
+                <div>
+                    <div class="cyber-eyebrow"><i class="fas fa-envelope-open-text"></i><span data-scramble>SERVICE // 02 — EMAIL MARKETING</span></div>
+                    <h1 class="page-title">State-of-the-Art <span class="text-gradient">Email Marketing</span></h1>
+                    <p class="page-subtitle">
+                        Inbox placement is earned gradually, never forced. We handle your entire email infrastructure end-to-end on isolated, replaceable domains so your primary corporate domain and employee mailboxes stay 100% protected.
+                    </p>
+                </div>
+
+                <!-- Step 1 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">01</div>
+                        <div>
+                            <span class="panel-badge">ISOLATION &amp; CONTAINMENT</span>
+                            <h2>Separate Domains, Cloud Tenants &amp; Link Containment</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Mailbox providers judge reputation per mailbox, per domain, and per tenant—and spam filters scan every URL inside an email body. We keep cold outreach completely separated from your core business assets.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-shield-halved"></i><span><strong>Lookalike Sending Domains:</strong> Clean, brand-adjacent domains registered early with standalone SSL landing pages (zero typosquatting or main-site redirects).</span></li>
+                        <li><i class="fas fa-server"></i><span><strong>Isolated Provider Tenants:</strong> Dedicated Google Workspace and Microsoft 365 environments ensure native-to-native delivery paths without risking company mail.</span></li>
+                        <li><i class="fas fa-link-slash"></i><span><strong>Plain-Text &amp; Pixel-Free Hygiene:</strong> Text-only signatures, zero HTML bloat, and open/click tracking pixels disabled to pass strict corporate spam filters.</span></li>
+                    </ul>
+                </article>
+
+                <!-- Step 2 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">02</div>
+                        <div>
+                            <span class="panel-badge">CRYPTOGRAPHIC AUTHENTICATION</span>
+                            <h2>SPF, 2048-Bit DKIM &amp; DMARC Alignment</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Before a single campaign message is dispatched, every domain and sending platform passes strict authentication alignment checks.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-key"></i><span><strong>SPF Discipline:</strong> Clean DNS records authorizing exact sending servers while staying safely under the 10-lookup limit.</span></li>
+                        <li><i class="fas fa-key"></i><span><strong>2048-Bit DKIM Signing:</strong> Cryptographic message signatures confirming authenticity and integrity in transit.</span></li>
+                        <li><i class="fas fa-key"></i><span><strong>Aligned DMARC Policy:</strong> Explicit alignment policies with aggregate reporting monitored continuously.</span></li>
+                    </ul>
+                </article>
+
+                <!-- Step 3 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">03</div>
+                        <div>
+                            <span class="panel-badge">WARM-UP &amp; HORIZONTAL SCALING</span>
+                            <h2>Phased Rollout, Gradual Warm-Up &amp; Seed Testing</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Launching cold volume on unaged domains is the fastest way to burn sender reputation. We ramp mailboxes gradually and scale horizontally by adding infrastructure—never by forcing per-inbox caps.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-fire-flame-curved"></i><span><strong>Multi-Week Gradual Ramp:</strong> New mailboxes build positive engagement history in controlled daily steps before outreach begins, with warm-up kept running in parallel.</span></li>
+                        <li><i class="fas fa-vial-circle-check"></i><span><strong>Seed Placement Audits:</strong> Regular inbox-versus-spam checks across major providers validate placement before scaling volume.</span></li>
+                    </ul>
+                </article>
+
+                <!-- Step 4 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">04</div>
+                        <div>
+                            <span class="panel-badge">COMPLIANCE &amp; PROTECTION</span>
+                            <h2>Micro-Segmentation, Bulk-Sender Limits &amp; Clean Rotation</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Clean data and relevant messaging protect deliverability far better than volume tricks. We operate strictly within Google, Yahoo, and Microsoft sender guidelines.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-bullseye"></i><span><strong>One Segment Per Campaign:</strong> Tight ICP slices paired with verified merge fields, fallback checks, and natural phrasing variations.</span></li>
+                        <li><i class="fas fa-chart-line"></i><span><strong>Strict Threshold Monitoring:</strong> Hard bounces kept under 2% and spam complaint rates held strictly below the 0.1%–0.3% filtering ceiling.</span></li>
+                        <li><i class="fas fa-rotate"></i><span><strong>Instant Suppression &amp; Retirement:</strong> Opt-outs suppress globally across all domains, and any degrading mailbox or domain is retired and replaced cleanly.</span></li>
+                    </ul>
+                    <div class="cta-row">
+                        <a href="contact.html?plan=Isolated%20Cold%20Email%20Infrastructure" class="btn-cyber"><span>Let Xarwis Manage Your Email</span><i class="fas fa-shield-halved"></i></a>
+                        <a href="service-ai.html" class="btn-cyber-outline"><span>Next: AI Automation</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bar">
+            <span>&copy; 2026 Xarwis Technology Solutions &middot; New York, NY</span>
+            <div class="footer-mini-links">
+                <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
+                <a href="solutions.html">Services</a>
+                <a href="products.html">Products</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bg-engine.js?v=6"></script>
+    <script src="assets/js/main.js?v=6"></script>
+</body>
+</html>

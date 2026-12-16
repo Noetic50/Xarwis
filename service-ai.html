@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automation &amp; n8n Workflows | Xarwis</title>
+    <meta name="description" content="Self-running n8n AI automation connecting Apollo, Clay, scrapers, email marketing, HubSpot, and Zoho CRM into one autonomous revenue system.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css?v=6">
+    <link rel="canonical" href="https://xarwis.com/service-ai.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AI Automation &amp; n8n Workflows | Xarwis">
+    <meta property="og:description" content="Self-running n8n AI automation connecting Apollo, Clay, scrapers, email marketing, HubSpot, and Zoho CRM into one autonomous revenue system.">
+    <meta property="og:url" content="https://xarwis.com/service-ai.html">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI and n8n Workflow Automation", "provider": {"@type": "Organization", "name": "Xarwis Technology Solutions"}, "serviceType": "Autonomous Business Process and CRM Automation"}</script>
+</head>
+<body>
+    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
+    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
+
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hud-dock" aria-label="Background Cursor Physics">
+        <div class="hud-coords">
+            <span class="live-dot"></span>
+            <span id="hud-coords-readout">X:0512 Y:0384</span>
+        </div>
+        <div class="hud-mode-group">
+            <span>FIELD:</span>
+            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
+            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
+            <div class="brand-emblem">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
+                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                </svg>
+            </div>
+            <div class="brand-wordmark">
+                <span class="brand-name">XARWIS</span>
+                <span class="brand-tag">TECH.OS // NY</span>
+            </div>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="index.html" class="nav-link">Overview</a>
+            <div class="nav-item">
+                <a href="solutions.html" class="nav-link nav-link-has-menu active">
+                    <span>Services</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="service-bd.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-crosshairs"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>End-to-End Business Development</strong>
+                            <span>ICP, Apollo/Clay/ZoomInfo, LinkedIn &amp; CRM tracking</span>
+                        </div>
+                    </a>
+                    <a href="service-email.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Email Marketing</strong>
+                            <span>Isolated domains, SPF/DKIM/DMARC &amp; warm-up</span>
+                        </div>
+                    </a>
+                    <a href="service-ai.html" class="nav-dropdown-link active">
+                        <div class="nav-dropdown-icon"><i class="fas fa-diagram-project"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>AI Automation</strong>
+                            <span>n8n workflows, API bridges &amp; CRM auto-sync</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="products.html" class="nav-link nav-link-has-menu">
+                    <span>Products</span>
+                    <i class="fas fa-chevron-down nav-caret"></i>
+                </a>
+                <div class="nav-dropdown">
+                    <a href="products.html" class="nav-dropdown-link">
+                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
+                        <div class="nav-dropdown-text">
+                            <strong>Xarwis Lab</strong>
+                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <a href="process.html" class="nav-link">How It Works</a>
+            <a href="results.html" class="nav-link">Results</a>
+            <a href="blog.html" class="nav-link">Blog</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="contact.html?plan=AI%20Sales%20Automation" class="btn-cyber btn-cyber-sm"><span>Build n8n Engine</span><i class="fas fa-arrow-right"></i></a>
+            <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-section">
+            <div class="linear-flow">
+                <div class="breadcrumb-trail">
+                    <a href="solutions.html">Services</a>
+                    <span>/</span>
+                    <span>AI Automation</span>
+                </div>
+
+                <div>
+                    <div class="cyber-eyebrow"><i class="fas fa-diagram-project"></i><span data-scramble>SERVICE // 03 — AI AUTOMATION &amp; N8N</span></div>
+                    <h1 class="page-title">Autonomous <span class="text-gradient">AI &amp; n8n Automation</span></h1>
+                    <p class="page-subtitle">
+                        We connect your business development tools, email marketing sequencers, scrapers, and CRM using n8n and AI agents—creating a self-running workflow engine that exchanges data across platforms automatically 24/7.
+                    </p>
+                </div>
+
+                <!-- Step 1 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">01</div>
+                        <div>
+                            <span class="panel-badge">TRIGGER &amp; INGESTION</span>
+                            <h2>Real-Time Webhooks, Scrapers &amp; CRM Event Listeners</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Every workflow starts automatically without manual CSV uploads or copy-pasting between tabs.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-bolt"></i><span><strong>Instant Event Triggers:</strong> Captures new website inquiries, scheduled scraping batches, intent alerts, or CRM status updates via HTTP webhooks.</span></li>
+                        <li><i class="fas fa-filter"></i><span><strong>Automated Deduplication:</strong> Cross-checks incoming leads against HubSpot or Zoho CRM before enrichment to prevent duplicate records or wasted API credits.</span></li>
+                    </ul>
+                </article>
+
+                <!-- Step 2 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">02</div>
+                        <div>
+                            <span class="panel-badge">AI PROCESSING LAYER</span>
+                            <h2>LLM Enrichment, ICP Scoring &amp; Contextual Reply Triage</h2>
+                        </div>
+                    </div>
+                    <p>
+                        n8n Advanced AI nodes turn raw firmographic JSON into actionable sales intelligence and personalized outreach hooks.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-brain"></i><span><strong>Structured AI Synthesis:</strong> Summarizes company websites, tech stacks, and recent news into clean CRM briefs and tailored opening lines.</span></li>
+                        <li><i class="fas fa-code-branch"></i><span><strong>Conditional Routing:</strong> Native Switch/If logic routes high-value enterprise accounts to senior reps while enrolling SMB prospects into automated cadences.</span></li>
+                        <li><i class="fas fa-comments"></i><span><strong>Autonomous Reply Classification:</strong> Detects positive interest, referrals, out-of-office notices, or opt-outs and triggers the exact next workflow automatically.</span></li>
+                    </ul>
+                </article>
+
+                <!-- Step 3 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">03</div>
+                        <div>
+                            <span class="panel-badge">CROSS-STACK EXECUTION</span>
+                            <h2>Connecting BD, Email Marketing &amp; CRM Into One Loop</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Your sales and marketing stack shares live data seamlessly across every platform you use.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-arrows-rotate"></i><span><strong>Bi-Directional CRM Upsert:</strong> Writes enriched attributes, AI scores, and outbound conversation timelines directly into HubSpot or Zoho CRM.</span></li>
+                        <li><i class="fas fa-paper-plane"></i><span><strong>Automated Sequence Enrollment:</strong> Pushes verified contacts with custom personalization variables into cold email and LinkedIn workflows automatically.</span></li>
+                        <li><i class="fas fa-bell-slash"></i><span><strong>Global Opt-Out Propagation:</strong> Unsubscribes instantly sync across CRM records and suppression lists across all sending domains.</span></li>
+                    </ul>
+                </article>
+
+                <!-- Step 4 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">04</div>
+                        <div>
+                            <span class="panel-badge">INFRASTRUCTURE ADVANTAGE</span>
+                            <h2>Why We Build On n8n (Privacy, Logic &amp; Scale)</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Unlike rigid SaaS connectors that charge steep per-task fees and expose logs on shared servers, n8n gives you enterprise control.
+                    </p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-lock"></i><span><strong>Self-Hosted Privacy Option:</strong> Can run via Docker on your own cloud environment so sensitive prospect and CRM data stays under your control.</span></li>
+                        <li><i class="fas fa-coins"></i><span><strong>Cost Efficiency at Volume:</strong> Execute tens of thousands of enrichments, AI calls, and CRM syncs without punitive per-step connector bills.</span></li>
+                    </ul>
+                    <div class="cta-row">
+                        <a href="contact.html?plan=AI%20Sales%20Automation" class="btn-cyber"><span>Design Your n8n Engine</span><i class="fas fa-bolt"></i></a>
+                        <a href="products.html" class="btn-cyber-outline"><span>View Xarwis Lab Product</span><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bar">
+            <span>&copy; 2026 Xarwis Technology Solutions &middot; New York, NY</span>
+            <div class="footer-mini-links">
+                <a href="mailto:info@Xarwis.com">info@Xarwis.com</a>
+                <a href="solutions.html">Services</a>
+                <a href="products.html">Products</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/bg-engine.js?v=6"></script>
+    <script src="assets/js/main.js?v=6"></script>
+</body>
+</html>

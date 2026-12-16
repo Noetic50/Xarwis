@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /blog-studio.html
+Disallow: /relay/
+
+Sitemap: https://xarwis.com/sitemap.xml
