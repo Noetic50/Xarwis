@@ -1,5 +1,71 @@
 [
   {
+    "slug": "xarwis-lab-offline-diagnostic-reporting-billing",
+    "title": "Xarwis Lab: Why Modern Diagnostic Centers Choose 100% Offline Lab Reporting & Billing Software",
+    "category": "Xarwis Lab",
+    "date": "2026-12-20",
+    "readTime": "6 min read",
+    "summary": "Slow internet and monthly cloud lock-in should never hold back patient reports. Discover how Xarwis Lab delivers instant diagnostic reporting, automated clinical calculations, 30 A4 print templates, WhatsApp PDF sharing, and 50,000-record-per-volume SQLite performance completely offline on Windows 7, 10, and 11.",
+    "sections": [
+      {
+        "heading": "1. Why Pathology Labs Are Moving Back to Offline-First Desktop Speed",
+        "paragraphs": [
+          "Diagnostic laboratories, polyclinics, and hospital testing centers run on tight turnaround times. When patients are waiting at the counter for urgent CBC, LFT, or Thyroid reports, a sluggish browser tab or a dropped internet connection brings the entire reception desk to a standstill.",
+          "Xarwis Lab, built by Xarwis Technology Solutions, was engineered from the ground up to solve that exact problem. Designed to run 100% offline on Windows 7, Windows 10, and Windows 11, it keeps every patient record, test calculation, invoice, and A4 print layout directly on your local machine—so daily operations never depend on internet uptime or recurring cloud lag."
+        ]
+      },
+      {
+        "heading": "2. Pre-Built Diagnostic Test Catalog Across Five Clinical Departments",
+        "paragraphs": [
+          "Instead of forcing lab technicians to type every test parameter from scratch, Xarwis Lab ships with a comprehensive, ready-to-use clinical catalog that can also be customized anytime:"
+        ],
+        "bullets": [
+          "Hematology: 3-Part & 5-Part CBC, Haemoglobin, E.S.R., Blood Group, BT/CT, and Coagulogram (PT-INR / APTT).",
+          "Biochemistry: Blood Sugar (F/PP/R), OGTT, HbA1c, KFT/Renal, Serum Electrolytes, Calcium, Uric Acid, Phosphorus, LFT, Serum Bilirubin, Amylase, Lipase, Lipid Profile, and Iron Studies.",
+          "Immunology & Immunoassay: Thyroid Profile (T3 / T4 / TSH), Vitamin B12, 25-OH Vitamin D, and Beta-HCG.",
+          "Serology: CRP (Quantitative/Qualitative), RF (Quantitative/Qualitative), Widal, Typhidot IgG/IgM, H. Pylori, Hepatitis Screening Panel, HBsAg/HCV/HIV I & II, VDRL, and UPT.",
+          "Clinical Pathology: Urine R/M, Urine Protein, and Semen Examination.",
+          "Built-In Profiles & Custom Packages: Includes ready-made ANC Profile, Surgical Profile, and Body Profile, plus an intuitive Create Package builder to bundle any tests under custom pricing and analyzer-specific reference ranges."
+        ]
+      },
+      {
+        "heading": "3. Smart Report Entry, Auto-Calculations & Error Prevention",
+        "paragraphs": [
+          "Manual math errors in derived values cost labs both time and clinical credibility. Xarwis Lab streamlines technician data entry with smart clinical automation:"
+        ],
+        "bullets": [
+          "Multi-Select Test Picker: Search and queue multiple tests or packages quickly with clean active selection chips.",
+          "Automatic Derived Values & High/Low Flagging: Automatically computes Indirect Bilirubin, Globulin & A/G Ratio, BUN & BUN/Creatinine Ratio, eAG from HbA1c, Lipid ratios, and CBC indices while highlighting out-of-range results clearly.",
+          "Complete Patient Metadata & Safety: Tracks auto-incrementing registration numbers with barcode support, collection and reporting timestamps, referring doctors, tested/verified staff fields, optional patient photos, and unsaved-work prompts when switching patients."
+        ]
+      },
+      {
+        "heading": "4. Integrated Billing, 30 A4 Print Templates & One-Click WhatsApp Sharing",
+        "paragraphs": [
+          "Reporting and reception billing work together in a single workflow—removing the need to maintain separate accounting sheets:"
+        ],
+        "bullets": [
+          "Complete Payment & Balance Tracking: Supports multi-currency pricing, flat or percentage discounts, Net Payable calculation, and Full Paid, Partial (Balance Due), or Unpaid tracking with expandable Payment Trail Logs.",
+          "30 Built-In A4 Print Templates: Switch between Colored, Black & White, and Dim/Eco layouts with custom clinic branding, logos, signatures, margins, and live print preview.",
+          "Instant PDF & WhatsApp Workflow: Generate separate Report PDFs, Bill/Receipt PDFs, or Balance Reminders that copy straight to your clipboard—just open WhatsApp and press Ctrl + V to deliver results to patients immediately."
+        ]
+      },
+      {
+        "heading": "5. Crash-Resilient Multi-Volume Storage Built for High-Volume Clinics",
+        "paragraphs": [
+          "Many desktop tools slow down once a database crosses a few thousand patients. Xarwis Lab uses a crash-resilient SQLite WAL (Write-Ahead Logging) engine that automatically shards archives across database volumes—handling up to 50,000 records / 150 MB per volume so searching stays fast even after years of operation.",
+          "Smart automatic backups let you schedule incremental or full volume copies to a separate drive or folder (such as D:\\, Desktop, or OneDrive) and restore merged databases anytime. Combined with role login and delete-report password protection, a 4-day free full trial, and flexible offline activation plans (1 Month, 3 Months, 6 Months, 1 Year, or Custom), labs get enterprise reliability without monthly cloud lock-in."
+        ]
+      },
+      {
+        "heading": "6. Available for Windows 7, Windows 10, and Windows 11",
+        "paragraphs": [
+          "Whether your clinic runs modern Windows 10 / 11 PCs via the Microsoft Store or older Windows 10 (x64) and Windows 7 Legacy (x86) workstations using our direct offline ZIP installers, visit our Products page to download in one click—or email info@Xarwis.com for licensing inquiries."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "isolated-cold-email-infrastructure",
     "title": "Why Cold Email Needs Separate Infrastructure (And How Domain Isolation Protects Your Brand)",
     "category": "Email Marketing",

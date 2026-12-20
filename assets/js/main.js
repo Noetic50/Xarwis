@@ -374,7 +374,7 @@
             document.title = `${post.title} | Xarwis Blog`;
         }
 
-        fetch('posts/posts.json?v=6')
+        fetch('posts/posts.json?v=9')
             .then((r) => {
                 if (!r.ok) throw new Error(`HTTP ${r.status}`);
                 return r.json();
