@@ -207,7 +207,7 @@
             if (LEAD_RELAY_ENDPOINT) {
                 try {
                     if (submitBtn) submitBtn.disabled = true;
-                    if (statusEl) statusEl.textContent = 'Transmitting securely to private repository...';
+                    if (statusEl) statusEl.textContent = 'Sending your enquiry, please wait...';
 
                     const res = await fetch(LEAD_RELAY_ENDPOINT, {
                         method: 'POST',
@@ -221,24 +221,28 @@
                     const successBox = document.getElementById('form-success');
                     successBox?.classList.add('active');
                     const headingEl = successBox?.querySelector('h3');
-                    if (headingEl) headingEl.textContent = 'Inquiry Received';
+                    if (headingEl) headingEl.textContent = 'Enquiry Sent';
                     const mailLink = document.getElementById('form-direct-mail');
-                    if (mailLink) mailLink.setAttribute('href', mailtoUrl);
+                    if (mailLink) {
+                        mailLink.setAttribute('href', mailtoUrl);
+                        mailLink.className = 'btn-cyber-outline';
+                        mailLink.innerHTML = '<i class="fas fa-envelope"></i><span>Email info@Xarwis.com Directly</span>';
+                    }
                     const detailEl = document.getElementById('form-success-detail');
                     if (detailEl) {
-                        detailEl.textContent = `Thank you, ${name}${company ? ` (${company})` : ''}. Your inquiry for ${service} has been saved securely—our team will follow up at ${email}.`;
+                        detailEl.textContent = `Thank you, ${name}${company ? ` (${company})` : ''}. Your inquiry for ${service} has been sent to our team—our team will follow up at ${email}.`;
                     }
                     return;
                 } catch (err) {
                     if (statusEl) {
-                        statusEl.textContent = 'Relay unavailable right now — use the direct email option below.';
+                        statusEl.textContent = 'Unable to send automatically right now — please use the direct email option below.';
                     }
                 } finally {
                     if (submitBtn) submitBtn.disabled = false;
                 }
             }
 
-            // Fallback when private GitHub relay endpoint is not yet connected
+            // Fallback when direct submission is unavailable
             contactForm.style.display = 'none';
             document.getElementById('form-success')?.classList.add('active');
             const detailEl = document.getElementById('form-success-detail');
