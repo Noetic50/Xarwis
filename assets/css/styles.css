@@ -563,24 +563,53 @@ main {
 .ms-store-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.82rem 1.45rem;
+    gap: 0.72rem;
+    padding: 0.62rem 1.28rem;
     border-radius: 10px;
-    background: #0078d4;
+    background: #111827;
+    border: 1px solid #1f2937;
     color: #ffffff;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 0.94rem;
     white-space: nowrap;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(0, 120, 212, 0.25);
+    box-shadow: 0 6px 18px rgba(17, 24, 39, 0.16);
     transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .ms-store-btn:hover {
-    background: #006cbe;
+    background: #1f2937;
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px rgba(0, 120, 212, 0.34);
+    box-shadow: 0 10px 24px rgba(17, 24, 39, 0.24);
+    color: #ffffff;
+}
+
+.ms-store-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.ms-store-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    text-align: left;
+}
+
+.ms-store-sub {
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #cbd5e1;
+    text-transform: uppercase;
+}
+
+.ms-store-title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 600;
     color: #ffffff;
 }
 

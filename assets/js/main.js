@@ -170,7 +170,7 @@
             const mailBody = encodeURIComponent(
                 `Name: ${name}\nWork Email: ${email}\nCompany: ${company || 'N/A'}\nService: ${service}\nDetails: ${notes || 'N/A'}`
             );
-            const mailtoUrl = `mailto:info@Xarwis.com?subject=${mailSubject}&body=${mailBody}`;
+            const mailtoUrl = `mailto:info@xarwis.com?subject=${mailSubject}&body=${mailBody}`;
 
             if (LEAD_RELAY_ENDPOINT) {
                 try {
@@ -194,7 +194,7 @@
                     if (mailLink) {
                         mailLink.setAttribute('href', mailtoUrl);
                         mailLink.className = 'btn-cyber-outline';
-                        mailLink.innerHTML = '<i class="fas fa-envelope"></i><span>Email info@Xarwis.com Directly</span>';
+                        mailLink.innerHTML = '<i class="fas fa-envelope"></i><span>Email info@xarwis.com Directly</span>';
                     }
                     const detailEl = document.getElementById('form-success-detail');
                     if (detailEl) {
@@ -216,7 +216,7 @@
             const mailLink = document.getElementById('form-direct-mail');
             if (mailLink) mailLink.setAttribute('href', mailtoUrl);
             if (detailEl) {
-                detailEl.textContent = `Thank you, ${name}${company ? ` (${company})` : ''}. Your inquiry for ${service} is ready — click below to send it directly to info@Xarwis.com.`;
+                detailEl.textContent = `Thank you, ${name}${company ? ` (${company})` : ''}. Your inquiry for ${service} is ready — click below to send it directly to info@xarwis.com.`;
             }
         });
     }
