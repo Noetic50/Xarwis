@@ -185,8 +185,17 @@
             const name = document.getElementById('contact-name')?.value.trim() || '';
             const email = document.getElementById('contact-email')?.value.trim() || '';
             const company = document.getElementById('contact-company')?.value.trim() || '';
-            const service = selectEl?.value || 'General Inquiry';
+            const service = selectEl?.value.trim() || '';
             const notes = document.getElementById('contact-notes')?.value.trim() || '';
+
+            if (!name || !email || !email.includes('@') || !company || !service || !notes) {
+                if (statusEl) {
+                    statusEl.style.color = '#f87171';
+                    statusEl.textContent = 'Please fill out all required fields before submitting.';
+                }
+                return;
+            }
+            if (statusEl) statusEl.style.color = '';
 
             const payload = {
                 name,

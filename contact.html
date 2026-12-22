@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=11">
+    <link rel="stylesheet" href="assets/css/styles.css?v=12">
     <link rel="canonical" href="https://xarwis.com/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Contact &amp; Inquiry | Xarwis">
@@ -139,20 +139,21 @@
 
                     <form class="cyber-form" id="xarwis-contact-form">
                         <div class="cyber-field">
-                            <label for="contact-name">Full Name</label>
+                            <label for="contact-name">Full Name *</label>
                             <input type="text" id="contact-name" placeholder="Alex Mercer" required>
                         </div>
                         <div class="cyber-field">
-                            <label for="contact-email">Work Email</label>
+                            <label for="contact-email">Work Email *</label>
                             <input type="email" id="contact-email" placeholder="alex@company.com" required>
                         </div>
                         <div class="cyber-field">
-                            <label for="contact-company">Company / Organization</label>
-                            <input type="text" id="contact-company" placeholder="TechGrowth Inc.">
+                            <label for="contact-company">Company / Organization *</label>
+                            <input type="text" id="contact-company" placeholder="TechGrowth Inc." required>
                         </div>
                         <div class="cyber-field">
-                            <label for="modal-service">Service or Product of Interest</label>
-                            <select id="modal-service">
+                            <label for="modal-service">Service or Product of Interest *</label>
+                            <select id="modal-service" required>
+                                <option value="" disabled selected>Select a service or product...</option>
                                 <option value="Full Growth Membership">Full Growth Membership</option>
                                 <option value="ICP Outbound Lead Engine">End-to-End Business Development</option>
                                 <option value="Isolated Cold Email Infrastructure">Email Marketing</option>
@@ -163,8 +164,8 @@
                             </select>
                         </div>
                         <div class="cyber-field">
-                            <label for="contact-notes">Project Details / Message</label>
-                            <textarea id="contact-notes" rows="3" placeholder="Tell us about your goals, target audience, or timeline..."></textarea>
+                            <label for="contact-notes">Project Details / Message *</label>
+                            <textarea id="contact-notes" rows="3" placeholder="Tell us about your goals, target audience, or timeline..." required></textarea>
                         </div>
                         <div class="form-status-msg" id="form-status-msg"></div>
                         <button type="submit" class="btn-cyber" style="width: 100%; margin-top: 0.25rem;">
@@ -199,7 +200,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/bg-engine.js?v=11"></script>
-    <script src="assets/js/main.js?v=11"></script>
+    <script src="assets/js/bg-engine.js?v=12"></script>
+    <script src="assets/js/main.js?v=12"></script>
 </body>
 </html>
