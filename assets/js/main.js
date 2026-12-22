@@ -10,7 +10,7 @@
      * (see SETUP_PRIVATE_GITHUB_LEADS.md) to save form submissions directly
      * into a private GitHub repository folder that only you can view.
      */
-    const LEAD_RELAY_ENDPOINT = '';
+    const LEAD_RELAY_ENDPOINT = 'https://xarwis-enquiries.sabzarahmaddar50.workers.dev';
 
     const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -218,10 +218,15 @@
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
                     contactForm.style.display = 'none';
-                    document.getElementById('form-success')?.classList.add('active');
+                    const successBox = document.getElementById('form-success');
+                    successBox?.classList.add('active');
+                    const headingEl = successBox?.querySelector('h3');
+                    if (headingEl) headingEl.textContent = 'Inquiry Received';
+                    const mailLink = document.getElementById('form-direct-mail');
+                    if (mailLink) mailLink.setAttribute('href', mailtoUrl);
                     const detailEl = document.getElementById('form-success-detail');
                     if (detailEl) {
-                        detailEl.textContent = `Submission saved for ${name}${company ? ` (${company})` : ''} — ${service}. Our team will follow up at ${email}.`;
+                        detailEl.textContent = `Thank you, ${name}${company ? ` (${company})` : ''}. Your inquiry for ${service} has been saved securely—our team will follow up at ${email}.`;
                     }
                     return;
                 } catch (err) {
