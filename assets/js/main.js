@@ -135,6 +135,7 @@
        5. DELAYED SERVICE INQUIRY PROMPT (Displays after a few seconds)
        ====================================================================== */
     const isContactPage = window.location.pathname.toLowerCase().includes('contact');
+    const rootPrefix = window.location.pathname.includes('/blog/') ? '../' : '';
     if (!isContactPage && sessionStorage.getItem('xarwis_prompt_dismissed') !== '1') {
         const toast = document.createElement('aside');
         toast.className = 'lead-prompt-toast';
@@ -145,7 +146,7 @@
                 <button type="button" class="lead-prompt-close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
             </div>
             <p>Interested in any of these services? Click below to fill out our quick contact form.</p>
-            <a href="contact.html" class="lead-prompt-link">
+            <a href="${rootPrefix}contact.html" class="lead-prompt-link">
                 <span>Fill Contact Form</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
@@ -308,7 +309,7 @@
 
             items.forEach((post, index) => {
                 const card = makeEl('a', 'holo-card expand-card');
-                card.href = `blog.html?post=${encodeURIComponent(post.slug)}`;
+                card.href = `blog/${encodeURIComponent(post.slug)}.html`;
 
                 const meta = makeEl('div', 'blog-meta-row');
                 meta.appendChild(makeEl('span', 'blog-tag', post.category));
@@ -375,6 +376,35 @@
                     });
                     body.appendChild(ul);
                 }
+                if (sec.table && sec.table.headers && sec.table.rows) {
+                    const wrap = makeEl('div', 'data-table-wrap');
+                    const table = makeEl('table', 'cyber-table');
+                    const thead = document.createElement('thead');
+                    const headTr = document.createElement('tr');
+                    sec.table.headers.forEach((hText) => {
+                        headTr.appendChild(makeEl('th', '', hText));
+                    });
+                    thead.appendChild(headTr);
+                    table.appendChild(thead);
+
+                    const tbody = document.createElement('tbody');
+                    sec.table.rows.forEach((row) => {
+                        const tr = document.createElement('tr');
+                        row.forEach((cell) => {
+                            tr.appendChild(makeEl('td', '', cell));
+                        });
+                        tbody.appendChild(tr);
+                    });
+                    table.appendChild(tbody);
+                    wrap.appendChild(table);
+                    body.appendChild(wrap);
+                }
+                if (sec.code) {
+                    body.appendChild(makeEl('pre', 'code-blueprint', sec.code));
+                }
+                if (sec.callout) {
+                    body.appendChild(makeEl('div', 'insight-callout', sec.callout));
+                }
             });
             article.appendChild(body);
 
@@ -393,7 +423,7 @@
             document.title = `${post.title} | Xarwis Blog`;
         }
 
-        fetch('posts/posts.json?v=9')
+        fetch('posts/posts.json?v=10')
             .then((r) => {
                 if (!r.ok) throw new Error(`HTTP ${r.status}`);
                 return r.json();

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=12">
+    <link rel="stylesheet" href="assets/css/styles.css?v=14">
     <link rel="canonical" href="https://xarwis.com/service-ai.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="AI Automation &amp; n8n Workflows | Xarwis">
@@ -144,8 +144,8 @@
                         Every workflow starts automatically without manual CSV uploads or copy-pasting between tabs.
                     </p>
                     <ul class="compact-list">
-                        <li><i class="fas fa-bolt"></i><span><strong>Instant Event Triggers:</strong> Captures new website inquiries, scheduled scraping batches, intent alerts, or CRM status updates via HTTP webhooks.</span></li>
-                        <li><i class="fas fa-filter"></i><span><strong>Automated Deduplication:</strong> Cross-checks incoming leads against HubSpot or Zoho CRM before enrichment to prevent duplicate records or wasted API credits.</span></li>
+                        <li><i class="fas fa-bolt"></i><span><strong>Instant Event Triggers:</strong> Captures new website inquiries, scheduled scraping batches, intent alerts, or CRM status updates via HTTP webhooks and IMAP listeners.</span></li>
+                        <li><i class="fas fa-filter"></i><span><strong>Automated Deduplication &amp; Loop Guards:</strong> Cross-checks incoming leads against HubSpot or Zoho CRM before enrichment to prevent duplicate records, while filtering internal domains and tracking Message-IDs for idempotent execution.</span></li>
                     </ul>
                 </article>
 
@@ -163,8 +163,8 @@
                     </p>
                     <ul class="compact-list">
                         <li><i class="fas fa-brain"></i><span><strong>Structured AI Synthesis:</strong> Summarizes company websites, tech stacks, and recent news into clean CRM briefs and tailored opening lines.</span></li>
-                        <li><i class="fas fa-code-branch"></i><span><strong>Conditional Routing:</strong> Native Switch/If logic routes high-value enterprise accounts to senior reps while enrolling SMB prospects into automated cadences.</span></li>
-                        <li><i class="fas fa-comments"></i><span><strong>Autonomous Reply Classification:</strong> Detects positive interest, referrals, out-of-office notices, or opt-outs and triggers the exact next workflow automatically.</span></li>
+                        <li><i class="fas fa-code-branch"></i><span><strong>Conditional Routing &amp; JSON Parsers:</strong> Native Switch/If logic paired with Structured Output Parsers forces predictable JSON schemas—routing enterprise accounts to senior reps while enrolling mid-market prospects into automated cadences.</span></li>
+                        <li><i class="fas fa-comments"></i><span><strong>Autonomous Reply Classification:</strong> Detects positive interest, objections/questions, referrals, out-of-office notices, or opt-outs and triggers the exact next workflow automatically.</span></li>
                     </ul>
                 </article>
 
@@ -187,10 +187,41 @@
                     </ul>
                 </article>
 
-                <!-- Step 4 -->
+                <!-- Step 4: Reply Ops & 5-Minute SLA -->
                 <article class="holo-card linear-block" data-tilt>
                     <div class="linear-block-header">
                         <div class="step-index">04</div>
+                        <div>
+                            <span class="panel-badge">REPLY OPS // SPEED-TO-LEAD</span>
+                            <h2>The 5-Minute Reply SLA &amp; 3-Bucket Routing Architecture</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Most outbound teams spend 95% of their engineering effort on sending and 5% on reply handling—even though MIT / Lead Response Management and <em>Harvard Business Review</em> studies show B2B firms average 42–47 hours to reply, while responding within <strong>5 minutes vs. 30 minutes</strong> yields <strong>100x higher contact odds and 21x higher qualification odds</strong>.
+                    </p>
+                    <div class="compare-grid">
+                        <div class="compare-card compare-good">
+                            <span class="compare-label">BUCKET 1 // POSITIVE INTEREST</span>
+                            <h4>Instant Alert + AI Draft</h4>
+                            <p>n8n fetches HubSpot/Zoho deal context, generates a context-aware draft with two proposed time slots and a booking link, and pings your team immediately for &lt;5-minute approve-and-send.</p>
+                        </div>
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">BUCKET 2 // NEUTRAL / QUESTION</span>
+                            <h4>Value-First Clarification</h4>
+                            <p>Drafts a concise response delivering one concrete insight, one clarifying question, and an optional resource link—keeping momentum without sounding scripted.</p>
+                        </div>
+                        <div class="compare-card compare-bad">
+                            <span class="compare-label">BUCKET 3 // OPT-OUT &amp; OOO</span>
+                            <h4>Global Suppression &amp; Return Scheduling</h4>
+                            <p>Opt-outs sync across every domain and CRM immediately. Out-of-Office replies run through LLM date extraction to log <code>return_date</code> in CRM, pause sequences, and auto-resume on their return morning.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Step 5 -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">05</div>
                         <div>
                             <span class="panel-badge">INFRASTRUCTURE ADVANTAGE</span>
                             <h2>Why We Build On n8n (Privacy, Logic &amp; Scale)</h2>
@@ -225,6 +256,6 @@
     </footer>
 
     <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=13"></script>
+    <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

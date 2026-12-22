@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=12">
+    <link rel="stylesheet" href="assets/css/styles.css?v=14">
     <link rel="canonical" href="https://xarwis.com/blog.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Blog &amp; Insights | Xarwis">
@@ -130,11 +130,48 @@
                     <button type="button" class="blog-filter-btn" data-category="Xarwis Lab">Xarwis Lab</button>
                 </div>
 
-                <!-- Linear Post List or Single Article Reader rendered by main.js -->
+                <!-- Linear Post List or Single Article Reader rendered by main.js (with static crawlable fallback links for SEO) -->
                 <div id="blog-feed" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                    <div class="holo-card linear-block">
-                        <p>Loading articles...</p>
-                    </div>
+                    <a href="blog/cold-email-deliverability-architecture-spf-dkim-dmarc-eop.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">Email Marketing</span><span>2026-12-22</span><span>9 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">01 // The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics</h3>
+                        <p>Why 80% of outbound campaigns fail before a single word is read—and how domain isolation, 50/50 Google Workspace &amp; Microsoft 365 routing, RFC 7208 SPF limits, pixel-free hygiene, and a 3-level diagnostic tree keep cold email out of spam.</p>
+                    </a>
+                    <a href="blog/clay-waterfall-list-engineering-intent-signals-catch-all.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">Business Development</span><span>2026-12-21</span><span>8 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">02 // List Engineering at Scale: Combating 25% Annual Data Decay With Clay Waterfalls, Buying Signals &amp; Catch-All Resolution</h3>
+                        <p>Why static single-database exports fail before the first send—and how Xarwis combines Apollo.io, ZoomInfo, Clay waterfall enrichment, Google SERP/Maps scraping, 5 intent signals, and two-stage catch-all verification.</p>
+                    </a>
+                    <a href="blog/xarwis-lab-offline-diagnostic-reporting-billing.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">Xarwis Lab</span><span>2026-12-20</span><span>6 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">03 // Xarwis Lab: Why Modern Diagnostic Centers Choose 100% Offline Lab Reporting &amp; Billing Software</h3>
+                        <p>Slow internet and monthly cloud lock-in should never hold back patient reports. Discover how Xarwis Lab delivers instant diagnostic reporting, automated clinical calculations, 30 A4 print templates, WhatsApp PDF sharing, and 50,000-record-per-volume SQLite performance completely offline on Windows 7, 10, and 11.</p>
+                    </a>
+                    <a href="blog/cold-email-copywriting-frameworks-offer-positioning.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">Email Marketing</span><span>2026-12-19</span><span>8 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">04 // Cold Offer Positioning &amp; Copywriting Playbook: Empirical Rules, Two Universal Frameworks, and Value-Add Follow-Ups</h3>
+                        <p>Grounded in Gong Labs, Lavender, and Belkins B2B benchmarks: how to rewrite inbound offers for cold traffic, deploy Diagnostic vs. Signal-Led frameworks under 65 words, and capture the 58.6% of replies that happen in follow-ups.</p>
+                    </a>
+                    <a href="blog/n8n-reply-ops-five-minute-sla-hubspot-zoho.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">AI Automation</span><span>2026-12-18</span><span>7 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">05 // Reply Ops &amp; The 5-Minute SLA: Building Autonomous Lead Triage, OOO Parsing &amp; CRM Sync in n8n</h3>
+                        <p>Why B2B teams lose qualified meetings in slow shared inboxes—and the exact n8n + LLM + HubSpot/Zoho CRM workflow that enforces a &lt;5-minute human-approved reply SLA and automates Out-of-Office rescheduling.</p>
+                    </a>
+                    <a href="blog/isolated-cold-email-infrastructure.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">Email Marketing</span><span>2026-12-16</span><span>4 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">06 // Why Cold Email Needs Separate Infrastructure (And How Domain Isolation Protects Your Brand)</h3>
+                        <p>Sending outbound campaigns from your primary company domain puts internal communications, invoices, and password resets at risk. Here is how domain isolation, DNS alignment, and gradual warm-up keep inbox placement healthy.</p>
+                    </a>
+                    <a href="blog/icp-lead-engine-apollo-clay-crm.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">Business Development</span><span>2026-12-14</span><span>5 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">07 // Building an ICP Lead Generation Engine With Apollo, Clay, ZoomInfo &amp; CRM Tracking</h3>
+                        <p>Static contact lists go stale fast. Learn how modern B2B revenue teams combine multi-provider waterfall enrichment, live buying signals, omnichannel outreach, and strict HubSpot/Zoho CRM governance.</p>
+                    </a>
+                    <a href="blog/n8n-autonomous-bd-email-automation.html" class="holo-card expand-card">
+                        <div class="blog-meta-row"><span class="blog-tag">AI Automation</span><span>2026-12-10</span><span>4 min read</span></div>
+                        <h3 style="margin-top: 0.65rem;">08 // How n8n Connects Lead Scrapers, AI Agents, and CRMs Into a Self-Running Engine</h3>
+                        <p>Manual CSV exports slow down sales teams. Discover how n8n workflows bridge data extraction, AI lead scoring, outreach sequences, and CRM updates automatically 24/7.</p>
+                    </a>
                 </div>
             </div>
         </section>
@@ -154,6 +191,6 @@
     </footer>
 
     <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=13"></script>
+    <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

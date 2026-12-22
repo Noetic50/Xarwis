@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=12">
+    <link rel="stylesheet" href="assets/css/styles.css?v=14">
     <link rel="canonical" href="https://xarwis.com/process.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="How It Works | Xarwis">
@@ -132,6 +132,11 @@
                         </div>
                     </div>
                     <p>We review your existing sales stack, offer positioning, target accounts, and operational constraints—delivering a clear blueprint showing exactly which systems we will deploy and how they connect.</p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-sitemap"></i><span><strong>ICP &amp; TAM Mapping:</strong> Lock down target team structures, decision-maker titles, active technology footprints, niche pain points, and usable case proof before pulling a single lead.</span></li>
+                        <li><i class="fas fa-scale-balanced"></i><span><strong>Cold Offer Stress-Test:</strong> Re-engineer inbound-style pitches so your outbound offer directly answers the three questions cold buyers silently ask: <em>Why should I care now? Why your team? What lowers my risk?</em></span></li>
+                        <li><i class="fas fa-plug"></i><span><strong>Stack &amp; CRM Audit:</strong> Map HubSpot or Zoho CRM custom properties, deduplication keys, and suppression rules so outbound and inbound pipelines never collide.</span></li>
+                    </ul>
                 </article>
 
                 <!-- 02 -->
@@ -144,6 +149,39 @@
                         </div>
                     </div>
                     <p>All workflows, scripts, domains, and integrations are provisioned in isolated environments and tested against sample data and edge cases before touching live prospects or production records.</p>
+                    <div class="data-table-wrap">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Pre-Launch QA Gate</th>
+                                    <th>Verification Standard</th>
+                                    <th>Failure Prevention</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>DNS &amp; Authentication</strong></td>
+                                    <td>SPF &le; 10 lookups, 2048-bit DKIM chunked cleanly, DMARC aligned</td>
+                                    <td>Prevents RFC 7208 <code>PermError</code> and unaligned spoofing rejections</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Domain &amp; Placement Audit</strong></td>
+                                    <td>Blacklist checks + plain-copy seed placement across Gmail &amp; M365</td>
+                                    <td>Confirms primary inbox delivery before scaling send volume</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>List &amp; Catch-All Hygiene</strong></td>
+                                    <td>Two-stage SMTP + catch-all validation &amp; CRM deduplication</td>
+                                    <td>Holds hard bounces strictly below 1.5%–2% ceiling</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Copy &amp; Format Check</strong></td>
+                                    <td>Plain-text only, tracking pixels disabled, spintax verified, 5 test sends</td>
+                                    <td>Eliminates HTML/pixel spam triggers and template fingerprinting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </article>
 
                 <!-- 03 -->
@@ -156,6 +194,11 @@
                         </div>
                     </div>
                     <p>Once validation checks pass, campaigns and automations go live in controlled phases. You receive concise weekly telemetry covering pipeline volume, conversion rates, and upcoming optimizations.</p>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-chart-column"></i><span><strong>Weekly Friday Telemetry Report:</strong> Covers dispatches by micro-segment, hard bounce &amp; spam complaint rates vs. thresholds, positive reply rate, meetings booked, domains rested or rotated, macro-variable test readouts, and next week's optimization queue.</span></li>
+                        <li><i class="fas fa-flask"></i><span><strong>Disciplined Macro-Variable Testing:</strong> Detecting small relative lifts at 2%–5% reply rates requires massive sample sizes—so on targeted segments we avoid noisy single-word subject tweaks and instead test high-leverage structural variables (diagnostic vs. signal-led framing, offer structure, and proof placement).</span></li>
+                        <li><i class="fas fa-bolt"></i><span><strong>Reply Ops SLA Monitoring:</strong> n8n triage workflows keep interested responses surfaced within minutes so qualified momentum never decays in an unmonitored inbox.</span></li>
+                    </ul>
                 </article>
 
                 <!-- 04 -->
@@ -190,6 +233,6 @@
     </footer>
 
     <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=13"></script>
+    <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

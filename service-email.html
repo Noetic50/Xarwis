@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=12">
+    <link rel="stylesheet" href="assets/css/styles.css?v=14">
     <link rel="canonical" href="https://xarwis.com/service-email.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Email Marketing &amp; Deliverability | Xarwis">
@@ -131,10 +131,41 @@
                     </p>
                 </div>
 
-                <!-- Step 1 -->
+                <!-- Step 1: The Foundation -->
                 <article class="holo-card linear-block" data-tilt>
                     <div class="linear-block-header">
                         <div class="step-index">01</div>
+                        <div>
+                            <span class="panel-badge">THE FOUNDATION // ROOT-CAUSE DIAGNOSTIC</span>
+                            <h2>Why Most Cold Email Fails Before a Single Word Is Read</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Teams instinctively tweak subject lines when outbound stalls. In reality, most failed campaigns die upstream due to deliverability, offer positioning, or list quality—never copy alone.
+                    </p>
+                    <div class="compare-grid">
+                        <div class="compare-card compare-bad">
+                            <span class="compare-label">FAILURE MODE 01 // SPAM</span>
+                            <h4>Deliverability &amp; Setup</h4>
+                            <p>Unisolated domains, broken DNS alignment, skipped warm-up, HTML/tracking pixels, or high bounces push messages straight into Junk/Quarantine.</p>
+                        </div>
+                        <div class="compare-card compare-bad">
+                            <span class="compare-label">FAILURE MODE 02 // LIST</span>
+                            <h4>Data Decay &amp; Catch-Alls</h4>
+                            <p>Unverified contacts, catch-all blind spots, and broad unsegmented exports spike bounce rates and burn sender reputation within days.</p>
+                        </div>
+                        <div class="compare-card compare-bad">
+                            <span class="compare-label">FAILURE MODE 03 // OFFER</span>
+                            <h4>Weak Cold Positioning</h4>
+                            <p>Generic inbound messaging with no timing signal, no proof, and high friction gets ignored even when it lands in the Primary inbox.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Step 2: Isolation & Containment -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">02</div>
                         <div>
                             <span class="panel-badge">ISOLATION &amp; CONTAINMENT</span>
                             <h2>Separate Domains, Cloud Tenants &amp; Link Containment</h2>
@@ -144,16 +175,28 @@
                         Mailbox providers judge reputation per mailbox, per domain, and per tenant—and spam filters scan every URL inside an email body. We keep cold outreach completely separated from your core business assets.
                     </p>
                     <ul class="compact-list">
-                        <li><i class="fas fa-shield-halved"></i><span><strong>Lookalike Sending Domains:</strong> Clean, brand-adjacent domains registered early with standalone SSL landing pages (zero typosquatting or main-site redirects).</span></li>
-                        <li><i class="fas fa-server"></i><span><strong>Isolated Provider Tenants:</strong> Dedicated Google Workspace and Microsoft 365 environments ensure native-to-native delivery paths without risking company mail.</span></li>
-                        <li><i class="fas fa-link-slash"></i><span><strong>Plain-Text &amp; Pixel-Free Hygiene:</strong> Text-only signatures, zero HTML bloat, and open/click tracking pixels disabled to pass strict corporate spam filters.</span></li>
+                        <li><i class="fas fa-shield-halved"></i><span><strong>Lookalike Sending Domains:</strong> Clean, brand-adjacent <code>.com</code> domains registered early (no hyphens or odd TLDs) with standalone SSL landing pages (zero typosquatting or main-site redirects).</span></li>
+                        <li><i class="fas fa-server"></i><span><strong>Isolated Provider Tenants (50/50 Google &amp; M365 Split):</strong> Dedicated Google Workspace and Microsoft 365 environments ensure native-to-native delivery paths without risking company mail—mitigating single-provider policy shifts.</span></li>
+                        <li><i class="fas fa-link-slash"></i><span><strong>Plain-Text &amp; Pixel-Free Hygiene:</strong> Text-only signatures, zero HTML bloat, zero first-touch links, and open/click tracking pixels disabled to pass strict corporate spam filters.</span></li>
                     </ul>
+                    <div class="compare-grid">
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">GOOGLE WORKSPACE FILTERING</span>
+                            <h4>Engagement-Weighted ML</h4>
+                            <p>Rewards replies and Primary inbox placement, but reacts rapidly to spam complaints (&ge;0.3% hard ceiling; &lt;0.1% target) and unverified bounces.</p>
+                        </div>
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">MICROSOFT 365 EOP FILTERING</span>
+                            <h4>Structural &amp; Domain-Age Driven</h4>
+                            <p>Heavily penalizes newly registered domains (&lt;30–90 days), external links, and HTML templates via silent quarantine or <code>550 5.7.515</code> rejections—requiring aged domains and conservative per-inbox caps.</p>
+                        </div>
+                    </div>
                 </article>
 
-                <!-- Step 2 -->
+                <!-- Step 3: Cryptographic Authentication -->
                 <article class="holo-card linear-block" data-tilt>
                     <div class="linear-block-header">
-                        <div class="step-index">02</div>
+                        <div class="step-index">03</div>
                         <div>
                             <span class="panel-badge">CRYPTOGRAPHIC AUTHENTICATION</span>
                             <h2>SPF, 2048-Bit DKIM &amp; DMARC Alignment</h2>
@@ -163,16 +206,16 @@
                         Before a single campaign message is dispatched, every domain and sending platform passes strict authentication alignment checks.
                     </p>
                     <ul class="compact-list">
-                        <li><i class="fas fa-key"></i><span><strong>SPF Discipline:</strong> Clean DNS records authorizing exact sending servers while staying safely under the 10-lookup limit.</span></li>
-                        <li><i class="fas fa-key"></i><span><strong>2048-Bit DKIM Signing:</strong> Cryptographic message signatures confirming authenticity and integrity in transit.</span></li>
-                        <li><i class="fas fa-key"></i><span><strong>Aligned DMARC Policy:</strong> Explicit alignment policies with aggregate reporting monitored continuously.</span></li>
+                        <li><i class="fas fa-key"></i><span><strong>SPF Discipline (RFC 7208):</strong> Clean DNS records authorizing exact sending servers while staying safely under the <strong>10-DNS-lookup ceiling</strong> across <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, and <code>exists</code> mechanisms—avoiding fatal <code>PermError</code> failures.</span></li>
+                        <li><i class="fas fa-key"></i><span><strong>2048-Bit DKIM Signing:</strong> Cryptographic message signatures confirming authenticity and integrity in transit, properly chunked in DNS TXT records to prevent key truncation.</span></li>
+                        <li><i class="fas fa-key"></i><span><strong>Aligned DMARC Policy:</strong> Explicit alignment between the visible RFC 5322 <code>From:</code> header, DKIM <code>d=</code> domain, and SPF return path—progressing safely from <code>p=none</code> monitoring to enforcement with aggregate reporting monitored continuously.</span></li>
                     </ul>
                 </article>
 
-                <!-- Step 3 -->
+                <!-- Step 4: Warm-Up & 3-Level Diagnostic -->
                 <article class="holo-card linear-block" data-tilt>
                     <div class="linear-block-header">
-                        <div class="step-index">03</div>
+                        <div class="step-index">04</div>
                         <div>
                             <span class="panel-badge">WARM-UP &amp; HORIZONTAL SCALING</span>
                             <h2>Phased Rollout, Gradual Warm-Up &amp; Seed Testing</h2>
@@ -182,15 +225,195 @@
                         Launching cold volume on unaged domains is the fastest way to burn sender reputation. We ramp mailboxes gradually and scale horizontally by adding infrastructure—never by forcing per-inbox caps.
                     </p>
                     <ul class="compact-list">
-                        <li><i class="fas fa-fire-flame-curved"></i><span><strong>Multi-Week Gradual Ramp:</strong> New mailboxes build positive engagement history in controlled daily steps before outreach begins, with warm-up kept running in parallel.</span></li>
+                        <li><i class="fas fa-fire-flame-curved"></i><span><strong>Multi-Week Gradual Ramp:</strong> New mailboxes build positive engagement history in controlled daily steps before outreach begins (longer domain aging &amp; warm-up runway for Microsoft 365 targets), with warm-up kept running in parallel.</span></li>
                         <li><i class="fas fa-vial-circle-check"></i><span><strong>Seed Placement Audits:</strong> Regular inbox-versus-spam checks across major providers validate placement before scaling volume.</span></li>
                     </ul>
+                    <div class="data-table-wrap">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Provider Environment</th>
+                                    <th>Domain Age &amp; Warm-Up Runway</th>
+                                    <th>Conservative Daily Cap / Inbox</th>
+                                    <th>Routing Discipline</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Google Workspace</strong></td>
+                                    <td>&ge; 2–3 weeks gradual ramp before live outbound</td>
+                                    <td>~10 cold emails/day + parallel warm-up</td>
+                                    <td>Ideal for initial reputation building and Gmail-to-Gmail delivery</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Microsoft 365 (EOP)</strong></td>
+                                    <td>&ge; 4+ weeks warm-up (ideally 60–90+ days aged .com domain)</td>
+                                    <td>~2–5 cold emails/day per mailbox</td>
+                                    <td>Zero first-touch links/HTML; prioritize Google recipients during early aging</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="compare-grid">
+                        <div class="compare-card compare-bad">
+                            <span class="compare-label">COPY-LEVEL SPAM TRIGGERS</span>
+                            <h4>What Filters Flag Immediately</h4>
+                            <p>Links in email #1; HTML styling or signature logos; open/click tracking pixels; hype words (<em>"free", "guaranteed", "act now", "limited time"</em>); and copy-pasted identical sentences across thousands of sends.</p>
+                        </div>
+                        <div class="compare-card compare-good">
+                            <span class="compare-label">INBOX-FIRST HYGIENE</span>
+                            <h4>What Lands in Primary</h4>
+                            <p>100% plain text; 4–6 short lines readable on a phone screen in under 10 seconds; spintaxed phrasing per sentence; single low-friction ask; and hard bounces kept strictly &lt; 1.5% (&gt;3% = immediate pause &amp; scrub).</p>
+                        </div>
+                    </div>
+                    <div class="data-table-wrap">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>3-Level Diagnostic</th>
+                                    <th>What We Audit</th>
+                                    <th>Action Trigger</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Level 1 // Domain &amp; DNS</strong></td>
+                                    <td>Blacklist status, domain age, SPF/DKIM/DMARC alignment</td>
+                                    <td>If a secondary domain is blacklisted, retire and replace it cleanly rather than forcing recovery</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Level 2 // Seed Placement</strong></td>
+                                    <td>Plain, non-promotional test copy sent to Gmail &amp; M365 seed accounts</td>
+                                    <td>If plain copy misses Primary, pause live sends and extend warm-up runway</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Level 3 // Content Spam Audit</strong></td>
+                                    <td>Spam-trigger phrasing, link density, formatting &amp; variable fallbacks</td>
+                                    <td>If plain copy lands in Primary but campaign copy drops, rewrite flagged copy</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </article>
 
-                <!-- Step 4 -->
+                <!-- Step 5: Copywriting & Messaging Frameworks -->
                 <article class="holo-card linear-block" data-tilt>
                     <div class="linear-block-header">
-                        <div class="step-index">04</div>
+                        <div class="step-index">05</div>
+                        <div>
+                            <span class="panel-badge">COPYWRITING ENGINEERING</span>
+                            <h2>Signal-Led Frameworks, Spintax &amp; Follow-Up Architecture</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Empirical B2B outreach studies (including Gong Labs, Lavender, and Belkins benchmarks) confirm that mobile-readable messages in the <strong>25–75 word range</strong> (strictly under 65 words) with <strong>2–4 word subject lines</strong> and a single <strong>interest-based CTA</strong> dramatically outperform long pitches or rigid calendar demands.
+                    </p>
+                    <div class="compare-grid">
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">FRAMEWORK A // DIAGNOSTIC</span>
+                            <h4>Consultative Problem-First</h4>
+                            <p><strong>1. Context Hook</strong> &rarr; <strong>2. Bottleneck Question</strong> &rarr; <strong>3. Comparable Proof</strong> &rarr; <strong>4. Soft Asset CTA</strong>. Best when internal workflows aren't publicly observable (professional services, consulting, complex B2B).</p>
+                        </div>
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">FRAMEWORK B // SIGNAL-LED</span>
+                            <h4>External Observation</h4>
+                            <p><strong>1. Verified Live Signal</strong> &rarr; <strong>2. Market/Competitor Gap</strong> &rarr; <strong>3. Operational Bottleneck</strong> &rarr; <strong>4. Audit/Walkthrough CTA</strong>. Best when ads, tech stack, hiring, or site UX are observable.</p>
+                        </div>
+                    </div>
+                    <ul class="compact-list">
+                        <li><i class="fas fa-sliders"></i><span><strong>Six Non-Negotiable Copy Rules:</strong> Keep under 65 words; spintax every sentence so no two recipients receive identical text fingerprints; use soft interest CTAs (never generic <em>"Thoughts?"</em> gimmicks); place social proof in the <code>P.S.</code>; strip filler openers; and match script to exact list segment.</span></li>
+                        <li><i class="fas fa-reply-all"></i><span><strong>Threaded Value-Add Follow-Ups:</strong> Belkins data shows <strong>58.6% of replies and &gt;53% of meetings originate in follow-ups</strong> (peaking around Step 3). We thread <code>Re:</code> replies 1–3 days apart where each touch adds new specifics, proof, or industry context—never <em>"just bumping this."</em></span></li>
+                    </ul>
+                    <div class="compare-grid">
+                        <div class="compare-card">
+                            <span class="compare-label">01 // ULTRA-SHORT FRONTEND OFFER</span>
+                            <h4>Maximum Brevity &amp; Pattern Interrupt</h4>
+                            <pre class="code-blueprint">{{first_name}} — open to a complimentary {{audit_or_asset}} for {{company_name}}?
+
+{{signature}}
+
+P.S. {{comparable_proof_metric_and_timeframe}}</pre>
+                        </div>
+                        <div class="compare-card">
+                            <span class="compare-label">02 // VALUE ASSET + CASE PROOF</span>
+                            <h4>Proof + Immediate Utility Upfront</h4>
+                            <pre class="code-blueprint">{{first_name}} — put together a {{brief_or_teardown}} for {{company_name}} breaking down the {{mechanism}} we used to help {{peer_type}} achieve {{outcome}} in {{timeframe}}. Worth sending over?</pre>
+                        </div>
+                        <div class="compare-card">
+                            <span class="compare-label">03 // OUTCOME + RISK REVERSAL</span>
+                            <h4>Eliminates Skepticism Upfront</h4>
+                            <pre class="code-blueprint">{{first_name}} — exploring ways to drive {{specific_outcome}} via {{mechanism}} for {{company_name}} over the next {{timeframe}}? Asking since we structure it around {{risk_reversal_or_milestone}} — open to seeing how?</pre>
+                        </div>
+                        <div class="compare-card">
+                            <span class="compare-label">04 // PAIN POINT + MECHANISM</span>
+                            <h4>Problem-First Consultative Angle</h4>
+                            <pre class="code-blueprint">{{first_name}} — {{diagnostic_pain_question}}?
+
+Our {{mechanism}} helps {{icp_role}} achieve {{end_result}} without {{common_objection}}.
+
+{{soft_interest_cta}}
+
+P.S. {{comparable_social_proof}}</pre>
+                        </div>
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">05 // SIGNAL-BASED OBSERVATION</span>
+                            <h4>Research-Led External Trigger</h4>
+                            <pre class="code-blueprint">{{first_name}} — {{verified_live_signal_or_gap}}.
+
+Noticed {{specific_bottleneck_or_competitor_delta}}.
+
+Open to a quick walkthrough on how we'd fix this?</pre>
+                        </div>
+                        <div class="compare-card compare-good">
+                            <span class="compare-label">FOLLOW-UP CADENCE // 1–3 DAYS THREADED</span>
+                            <h4>3-Step Value-Add Sequence (Re: Thread)</h4>
+                            <p><strong>Touch 2 (Specifics):</strong> Outline 2–3 concrete levers you would deploy.<br><strong>Touch 3 (Bulleted Proof):</strong> Share scannable outcomes delivered for similar teams.<br><strong>Touch 4 (Market Insight):</strong> Share a vertical benchmark or data gap before closing cleanly.</p>
+                        </div>
+                    </div>
+                    <div class="data-table-wrap">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Industry Vertical</th>
+                                    <th>Diagnostic (Problem-First) Angle</th>
+                                    <th>Signal-Led (External Audit) Angle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>B2B SaaS</strong></td>
+                                    <td>Pipeline leakage &amp; onboarding bottlenecks + scoped pilot proof</td>
+                                    <td>Competitor ad spend gap + hiring/tech-stack workflow teardown</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>E-Commerce &amp; DTC</strong></td>
+                                    <td>Creative fatigue &amp; retention drop-off + comparable lift proof</td>
+                                    <td>Active ad count vs. top competitor + short UX/ROAS teardown</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Professional &amp; Advisory</strong></td>
+                                    <td>Process/compliance gaps &amp; peer case outcomes (internal ops)</td>
+                                    <td>Limited public ops data—prioritize Diagnostic framing</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>CRO &amp; Growth Agencies</strong></td>
+                                    <td>Random A/B testing vs. systematic lift + conversion case proof</td>
+                                    <td>Specific mobile/checkout layout friction + custom mockup offer</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Recruiting &amp; Staffing</strong></td>
+                                    <td>Ramp time &amp; candidate drop-off + technical onboarding framework</td>
+                                    <td>Open executive/sales requisitions + scaling capacity insight</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Step 6: Compliance & Protection -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">06</div>
                         <div>
                             <span class="panel-badge">COMPLIANCE &amp; PROTECTION</span>
                             <h2>Micro-Segmentation, Bulk-Sender Limits &amp; Clean Rotation</h2>
@@ -201,9 +424,56 @@
                     </p>
                     <ul class="compact-list">
                         <li><i class="fas fa-bullseye"></i><span><strong>One Segment Per Campaign:</strong> Tight ICP slices paired with verified merge fields, fallback checks, and natural phrasing variations.</span></li>
-                        <li><i class="fas fa-chart-line"></i><span><strong>Strict Threshold Monitoring:</strong> Hard bounces kept under 2% and spam complaint rates held strictly below the 0.1%–0.3% filtering ceiling.</span></li>
+                        <li><i class="fas fa-chart-line"></i><span><strong>Strict Threshold Monitoring:</strong> Hard bounces kept under 2% (targeting &lt;1.5%) and spam complaint rates held strictly below the 0.1%–0.3% filtering ceiling.</span></li>
                         <li><i class="fas fa-rotate"></i><span><strong>Instant Suppression &amp; Retirement:</strong> Opt-outs suppress globally across all domains, and any degrading mailbox or domain is retired and replaced cleanly.</span></li>
                     </ul>
+                </article>
+
+                <!-- Step 7: Campaign Telemetry & KPIs -->
+                <article class="holo-card linear-block" data-tilt>
+                    <div class="linear-block-header">
+                        <div class="step-index">07</div>
+                        <div>
+                            <span class="panel-badge">TELEMETRY &amp; GOVERNANCE</span>
+                            <h2>Deliverability Benchmarks &amp; Testing Discipline</h2>
+                        </div>
+                    </div>
+                    <p>
+                        Post-Apple Mail Privacy Protection (MPP), tracking pixels preload via proxy caches—inflating open rates, scrambling timestamps, and acting as spam-filter triggers. Xarwis strips open tracking completely and governs campaigns on hard delivery and pipeline metrics.
+                    </p>
+                    <div class="data-table-wrap">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Target / Ceiling</th>
+                                    <th>Operational Meaning</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Positive Reply Rate</strong></td>
+                                    <td><span class="status-pill pill-ok">2% – 5% Target</span></td>
+                                    <td>Primary quality KPI vs. ~0.45% raw unsegmented B2B industry baseline</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hard Bounce Rate</strong></td>
+                                    <td><span class="status-pill pill-ok">&lt; 1.5% Ideal / &lt; 2% Max</span></td>
+                                    <td>Above 2% triggers immediate sequence pause and list re-verification</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Spam Complaint Rate</strong></td>
+                                    <td><span class="status-pill pill-ok">&lt; 0.1% Target / &lt; 0.3% Max</span></td>
+                                    <td>Google/Yahoo hard enforcement ceiling; protects tenant reputation</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Open Rate</strong></td>
+                                    <td><span class="status-pill pill-warn">Disabled</span></td>
+                                    <td>Pixel-free sending preserves Primary placement and eliminates Apple MPP noise</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <div class="cta-row">
                         <a href="contact.html?plan=Isolated%20Cold%20Email%20Infrastructure" class="btn-cyber"><span>Let Xarwis Manage Your Email</span><i class="fas fa-shield-halved"></i></a>
                         <a href="service-ai.html" class="btn-cyber-outline"><span>Next: AI Automation</span><i class="fas fa-arrow-right"></i></a>
@@ -226,6 +496,6 @@
     </footer>
 
     <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=13"></script>
+    <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>

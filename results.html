@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=12">
+    <link rel="stylesheet" href="assets/css/styles.css?v=14">
     <link rel="canonical" href="https://xarwis.com/results.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Results | Xarwis">
@@ -172,6 +172,69 @@
                         <li><i class="fas fa-check-circle"></i><span>Multi-market expansion happens rapidly without needing local hiring cycles or physical branch overhead.</span></li>
                         <li><i class="fas fa-check-circle"></i><span>Every campaign builds on verified feedback loops—tightening buyer messaging month over month.</span></li>
                     </ul>
+                </article>
+
+                <!-- 04: Baseline vs Engineered Outbound -->
+                <article class="holo-card linear-block" data-tilt>
+                    <span class="panel-badge">04 // ARCHITECTURAL COMPARISON</span>
+                    <h2>Industry Baseline vs. Engineered Outbound Execution</h2>
+                    <p>Most B2B teams see diminishing outbound returns because they treat prospecting, deliverability, and reply handling as isolated tasks. Below is how industry benchmarks compare against Xarwis’s unified architecture.</p>
+                    <div class="data-table-wrap">
+                        <table class="cyber-table">
+                            <thead>
+                                <tr>
+                                    <th>Operational Lever</th>
+                                    <th>Typical Ad-Hoc Outbound</th>
+                                    <th>Xarwis Engineered System</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Data Quality &amp; Decay</strong></td>
+                                    <td>Single-database CSV exports suffering 22.5%–25%/yr decay and catch-all blind spots</td>
+                                    <td>Apollo + ZoomInfo + Clay waterfall + Google scraping with 2-stage catch-all validation (&lt;2% bounces)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Deliverability &amp; Risk</strong></td>
+                                    <td>Primary domain sends, tracking pixels, and unaligned DNS records</td>
+                                    <td>Isolated .com domains, 50/50 Google &amp; M365 routing, RFC 7208 SPF/2048-bit DKIM/DMARC, zero pixels</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Copy &amp; Follow-Ups</strong></td>
+                                    <td>150+ word generic pitches and "just bumping this" follow-ups (~0.45% raw B2B reply average)</td>
+                                    <td>&lt;65-word signal-led/diagnostic frameworks, spintaxed bodies, threaded value-add follow-ups (2%–5% target)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Response Speed (SLA)</strong></td>
+                                    <td>42–47 hour average B2B response delay across manual shared inboxes</td>
+                                    <td>n8n LLM triage + HubSpot/Zoho lookup + &lt;5-minute human-approved reply SLA (21x qualification lift)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- 05: 6-Month Scaling Trajectory -->
+                <article class="holo-card linear-block" data-tilt>
+                    <span class="panel-badge">05 // 6-MONTH SCALING ANATOMY</span>
+                    <h2>How Pipeline Compounds Across Six Months</h2>
+                    <div class="compare-grid">
+                        <div class="compare-card">
+                            <span class="compare-label">MONTHS 1 – 2 // FOUNDATION</span>
+                            <h4>Infrastructure Aging &amp; Signal Calibration</h4>
+                            <p>Secondary domains warm cleanly, HubSpot/Zoho properties lock in, initial micro-segments validate ICP assumptions, and n8n reply triage eliminates response lag.</p>
+                        </div>
+                        <div class="compare-card compare-accent">
+                            <span class="compare-label">MONTHS 3 – 4 // VELOCITY</span>
+                            <h4>Offer Fit &amp; Multi-Touch Compounding</h4>
+                            <p>Threaded follow-ups (which generate over half of outbound meetings) reach full cadence while winning diagnostic vs. signal-led angles scale horizontally.</p>
+                        </div>
+                        <div class="compare-card compare-good">
+                            <span class="compare-label">MONTHS 5 – 6 // EXPANSION</span>
+                            <h4>Multi-Market Replication</h4>
+                            <p>Proven playbooks replicate into adjacent territories and buyer personas—multiplying sales team productivity without adding manual prospecting headcount.</p>
+                        </div>
+                    </div>
                     <div class="cta-row">
                         <a href="pricing.html" class="btn-cyber"><span>Next: View Pricing Plans</span><i class="fas fa-arrow-right"></i></a>
                         <a href="contact.html" class="btn-cyber-outline"><span>Request Case Walkthrough</span></a>
@@ -194,6 +257,6 @@
     </footer>
 
     <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=13"></script>
+    <script src="assets/js/main.js?v=14"></script>
 </body>
 </html>
