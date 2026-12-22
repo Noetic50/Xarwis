@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog &amp; Insights | Xarwis</title>
     <meta name="description" content="Articles and engineering notes from Xarwis on B2B Business Development, Cold Email Deliverability, n8n AI Automation, and Xarwis Lab.">
+    <link rel="icon" href="assets/images/favicon.svg?v=25" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="assets/css/styles.css?v=24">
     <link rel="canonical" href="https://xarwis.com/blog.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Blog &amp; Insights | Xarwis">
@@ -19,38 +20,22 @@
     <meta name="robots" content="index, follow">
 </head>
 <body>
-    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
-    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
-
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="bg-grid-overlay" aria-hidden="true"></div>
-
-    <div class="hud-dock" aria-label="Background Cursor Physics">
-        <div class="hud-coords">
-            <span class="live-dot"></span>
-            <span id="hud-coords-readout">X:0512 Y:0384</span>
-        </div>
-        <div class="hud-mode-group">
-            <span>FIELD:</span>
-            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
-        </div>
-    </div>
 
     <nav class="navbar">
         <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
             <div class="brand-emblem">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
-                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                    <circle cx="60" cy="60" r="4.5" fill="#00f0ff"/>
                 </svg>
             </div>
             <div class="brand-wordmark">
                 <span class="brand-name">XARWIS</span>
-                <span class="brand-tag">TECH.OS // NY</span>
+                <span class="brand-tag">TECHNOLOGY SOLUTIONS</span>
             </div>
         </a>
 
@@ -85,30 +70,16 @@
                     </a>
                 </div>
             </div>
-            <div class="nav-item">
-                <a href="products.html" class="nav-link nav-link-has-menu">
-                    <span>Products</span>
-                    <i class="fas fa-chevron-down nav-caret"></i>
-                </a>
-                <div class="nav-dropdown">
-                    <a href="products.html" class="nav-dropdown-link">
-                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
-                        <div class="nav-dropdown-text">
-                            <strong>Xarwis Lab</strong>
-                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
+            <a href="products.html" class="nav-link">Products</a>
+            
             <a href="process.html" class="nav-link">How It Works</a>
             <a href="results.html" class="nav-link">Results</a>
             <a href="blog.html" class="nav-link active">Blog</a>
             <a href="pricing.html" class="nav-link">Pricing</a>
-            <a href="contact.html" class="nav-link">Contact</a>
         </div>
 
         <div class="nav-actions">
-            <a href="contact.html" class="btn-cyber btn-cyber-sm"><span>Get Started</span><i class="fas fa-arrow-right"></i></a>
+            <a href="contact.html" class="btn-cyber btn-cyber-sm"><span>Contact Sales</span><i class="fas fa-arrow-right"></i></a>
             <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
@@ -117,7 +88,7 @@
         <section class="page-section">
             <div class="linear-flow" id="blog-root">
                 <div>
-                    <div class="cyber-eyebrow"><i class="fas fa-newspaper"></i><span data-scramble>XARWIS INSIGHTS // BLOG</span></div>
+                    <div class="cyber-eyebrow"><i class="fas fa-newspaper"></i><span>XARWIS INSIGHTS &middot; BLOG</span></div>
                     <h1 class="page-title">Field Notes &amp; <span class="text-gradient">Playbooks</span></h1>
                     <p class="page-subtitle">Practical breakdowns on ICP outbound systems, email deliverability engineering, n8n AI automation, and offline clinical software.</p>
                 </div>
@@ -134,42 +105,42 @@
                 <div id="blog-feed" style="display: flex; flex-direction: column; gap: 1.5rem;">
                     <a href="blog/cold-email-deliverability-architecture-spf-dkim-dmarc-eop.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">Email Marketing</span><span>2026-12-22</span><span>9 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">01 // The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics</h3>
+                        <h3 style="margin-top: 0.65rem;">01 &middot; The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics</h3>
                         <p>Why 80% of outbound campaigns fail before a single word is read—and how domain isolation, 50/50 Google Workspace &amp; Microsoft 365 routing, RFC 7208 SPF limits, pixel-free hygiene, and a 3-level diagnostic tree keep cold email out of spam.</p>
                     </a>
                     <a href="blog/clay-waterfall-list-engineering-intent-signals-catch-all.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">Business Development</span><span>2026-12-21</span><span>8 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">02 // List Engineering at Scale: Combating 25% Annual Data Decay With Clay Waterfalls, Buying Signals &amp; Catch-All Resolution</h3>
+                        <h3 style="margin-top: 0.65rem;">02 &middot; List Engineering at Scale: Combating 25% Annual Data Decay With Clay Waterfalls, Buying Signals &amp; Catch-All Resolution</h3>
                         <p>Why static single-database exports fail before the first send—and how Xarwis combines Apollo.io, ZoomInfo, Clay waterfall enrichment, Google SERP/Maps scraping, 5 intent signals, and two-stage catch-all verification.</p>
                     </a>
                     <a href="blog/xarwis-lab-offline-diagnostic-reporting-billing.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">Xarwis Lab</span><span>2026-12-20</span><span>6 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">03 // Xarwis Lab: Why Modern Diagnostic Centers Choose 100% Offline Lab Reporting &amp; Billing Software</h3>
+                        <h3 style="margin-top: 0.65rem;">03 &middot; Xarwis Lab: Why Modern Diagnostic Centers Choose 100% Offline Lab Reporting &amp; Billing Software</h3>
                         <p>Slow internet and monthly cloud lock-in should never hold back patient reports. Discover how Xarwis Lab delivers instant diagnostic reporting, automated clinical calculations, 30 A4 print templates, WhatsApp PDF sharing, and 50,000-record-per-volume SQLite performance completely offline on Windows 7, 10, and 11.</p>
                     </a>
                     <a href="blog/cold-email-copywriting-frameworks-offer-positioning.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">Email Marketing</span><span>2026-12-19</span><span>8 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">04 // Cold Offer Positioning &amp; Copywriting Playbook: Empirical Rules, Two Universal Frameworks, and Value-Add Follow-Ups</h3>
+                        <h3 style="margin-top: 0.65rem;">04 &middot; Cold Offer Positioning &amp; Copywriting Playbook: Empirical Rules, Two Universal Frameworks, and Value-Add Follow-Ups</h3>
                         <p>Grounded in Gong Labs, Lavender, and Belkins B2B benchmarks: how to rewrite inbound offers for cold traffic, deploy Diagnostic vs. Signal-Led frameworks under 65 words, and capture the 58.6% of replies that happen in follow-ups.</p>
                     </a>
                     <a href="blog/n8n-reply-ops-five-minute-sla-hubspot-zoho.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">AI Automation</span><span>2026-12-18</span><span>7 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">05 // Reply Ops &amp; The 5-Minute SLA: Building Autonomous Lead Triage, OOO Parsing &amp; CRM Sync in n8n</h3>
+                        <h3 style="margin-top: 0.65rem;">05 &middot; Reply Ops &amp; The 5-Minute SLA: Building Autonomous Lead Triage, OOO Parsing &amp; CRM Sync in n8n</h3>
                         <p>Why B2B teams lose qualified meetings in slow shared inboxes—and the exact n8n + LLM + HubSpot/Zoho CRM workflow that enforces a &lt;5-minute human-approved reply SLA and automates Out-of-Office rescheduling.</p>
                     </a>
                     <a href="blog/isolated-cold-email-infrastructure.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">Email Marketing</span><span>2026-12-16</span><span>4 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">06 // Why Cold Email Needs Separate Infrastructure (And How Domain Isolation Protects Your Brand)</h3>
+                        <h3 style="margin-top: 0.65rem;">06 &middot; Why Cold Email Needs Separate Infrastructure (And How Domain Isolation Protects Your Brand)</h3>
                         <p>Sending outbound campaigns from your primary company domain puts internal communications, invoices, and password resets at risk. Here is how domain isolation, DNS alignment, and gradual warm-up keep inbox placement healthy.</p>
                     </a>
                     <a href="blog/icp-lead-engine-apollo-clay-crm.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">Business Development</span><span>2026-12-14</span><span>5 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">07 // Building an ICP Lead Generation Engine With Apollo, Clay, ZoomInfo &amp; CRM Tracking</h3>
+                        <h3 style="margin-top: 0.65rem;">07 &middot; Building an ICP Lead Generation Engine With Apollo, Clay, ZoomInfo &amp; CRM Tracking</h3>
                         <p>Static contact lists go stale fast. Learn how modern B2B revenue teams combine multi-provider waterfall enrichment, live buying signals, omnichannel outreach, and strict HubSpot/Zoho CRM governance.</p>
                     </a>
                     <a href="blog/n8n-autonomous-bd-email-automation.html" class="holo-card expand-card">
                         <div class="blog-meta-row"><span class="blog-tag">AI Automation</span><span>2026-12-10</span><span>4 min read</span></div>
-                        <h3 style="margin-top: 0.65rem;">08 // How n8n Connects Lead Scrapers, AI Agents, and CRMs Into a Self-Running Engine</h3>
+                        <h3 style="margin-top: 0.65rem;">08 &middot; How n8n Connects Lead Scrapers, AI Agents, and CRMs Into a Self-Running Engine</h3>
                         <p>Manual CSV exports slow down sales teams. Discover how n8n workflows bridge data extraction, AI lead scoring, outreach sequences, and CRM updates automatically 24/7.</p>
                     </a>
                 </div>
@@ -190,7 +161,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=14"></script>
+    <script src="assets/js/bg-engine.js?v=24"></script>
+    <script src="assets/js/main.js?v=24"></script>
 </body>
 </html>

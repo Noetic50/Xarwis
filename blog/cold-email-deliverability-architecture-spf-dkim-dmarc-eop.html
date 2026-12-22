@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics | Xarwis Blog</title>
     <meta name="description" content="Why 80% of outbound campaigns fail before a single word is read—and how domain isolation, 50/50 Google Workspace &amp; Microsoft 365 routing, RFC 7208 SPF limits, pixel-free hygiene, and a 3-level diagnostic tree keep cold email out of spam.">
+    <link rel="icon" href="../assets/images/favicon.svg?v=25" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=24">
     <link rel="canonical" href="https://xarwis.com/blog/cold-email-deliverability-architecture-spf-dkim-dmarc-eop.html">
     <meta property="og:type" content="article">
     <meta property="og:title" content="The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics | Xarwis Blog">
@@ -21,38 +22,24 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics","description":"Why 80% of outbound campaigns fail before a single word is read—and how domain isolation, 50/50 Google Workspace & Microsoft 365 routing, RFC 7208 SPF limits, pixel-free hygiene, and a 3-level diagnostic tree keep cold email out of spam.","datePublished":"2026-12-22","dateModified":"2026-12-22","articleSection":"Email Marketing","mainEntityOfPage":{"@type":"WebPage","@id":"https://xarwis.com/blog/cold-email-deliverability-architecture-spf-dkim-dmarc-eop.html"},"author":{"@type":"Organization","name":"Xarwis Technology Solutions"},"publisher":{"@type":"Organization","name":"Xarwis Technology Solutions","url":"https://xarwis.com"}}</script>
 </head>
 <body>
-    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
-    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
 
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="bg-grid-overlay" aria-hidden="true"></div>
 
-    <div class="hud-dock" aria-label="Background Cursor Physics">
-        <div class="hud-coords">
-            <span class="live-dot"></span>
-            <span id="hud-coords-readout">X:0512 Y:0384</span>
-        </div>
-        <div class="hud-mode-group">
-            <span>FIELD:</span>
-            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
-        </div>
-    </div>
 
     <nav class="navbar">
         <a href="../index.html" class="brand-logo" aria-label="Xarwis Home">
             <div class="brand-emblem">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
-                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                    <circle cx="60" cy="60" r="4.5" fill="#00f0ff"/>
                 </svg>
             </div>
             <div class="brand-wordmark">
                 <span class="brand-name">XARWIS</span>
-                <span class="brand-tag">TECH.OS // NY</span>
+                <span class="brand-tag">TECHNOLOGY SOLUTIONS</span>
             </div>
         </a>
 
@@ -87,30 +74,16 @@
                     </a>
                 </div>
             </div>
-            <div class="nav-item">
-                <a href="../products.html" class="nav-link nav-link-has-menu">
-                    <span>Products</span>
-                    <i class="fas fa-chevron-down nav-caret"></i>
-                </a>
-                <div class="nav-dropdown">
-                    <a href="../products.html" class="nav-dropdown-link">
-                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
-                        <div class="nav-dropdown-text">
-                            <strong>Xarwis Lab</strong>
-                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
+            <a href="../products.html" class="nav-link">Products</a>
+            
             <a href="../process.html" class="nav-link">How It Works</a>
             <a href="../results.html" class="nav-link">Results</a>
             <a href="../blog.html" class="nav-link active">Blog</a>
             <a href="../pricing.html" class="nav-link">Pricing</a>
-            <a href="../contact.html" class="nav-link">Contact</a>
         </div>
 
         <div class="nav-actions">
-            <a href="../contact.html" class="btn-cyber btn-cyber-sm"><span>Get Started</span><i class="fas fa-arrow-right"></i></a>
+            <a href="../contact.html" class="btn-cyber btn-cyber-sm"><span>Contact Sales</span><i class="fas fa-arrow-right"></i></a>
             <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
@@ -132,7 +105,7 @@
                     </div>
 
                     <h1 class="page-title" style="font-size: clamp(1.75rem, 3.2vw, 2.5rem);">The Cold Email Deliverability Engineering Guide: RFC 7208, Microsoft EOP vs. Gmail, and 3-Level Diagnostics</h1>
-                    <p style="color: #e2e8f0; font-size: 1.02rem;">Why 80% of outbound campaigns fail before a single word is read—and how domain isolation, 50/50 Google Workspace &amp; Microsoft 365 routing, RFC 7208 SPF limits, pixel-free hygiene, and a 3-level diagnostic tree keep cold email out of spam.</p>
+                    <p class="blog-lead">Why 80% of outbound campaigns fail before a single word is read—and how domain isolation, 50/50 Google Workspace &amp; Microsoft 365 routing, RFC 7208 SPF limits, pixel-free hygiene, and a 3-level diagnostic tree keep cold email out of spam.</p>
 
                     <div class="blog-article-body">
                         <h2>1. Why Most Outbound Campaigns Fail Before Copy Is Ever Read</h2>
@@ -214,7 +187,7 @@ With Natural Spintax (Unique Per Recipient):
         </div>
     </footer>
 
-    <script src="../assets/js/bg-engine.js?v=12"></script>
-    <script src="../assets/js/main.js?v=14"></script>
+    <script src="../assets/js/bg-engine.js?v=24"></script>
+    <script src="../assets/js/main.js?v=24"></script>
 </body>
 </html>

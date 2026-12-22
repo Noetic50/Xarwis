@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Automation &amp; n8n Workflows | Xarwis</title>
     <meta name="description" content="Self-running n8n AI automation connecting Apollo, Clay, scrapers, email marketing, HubSpot, and Zoho CRM into one autonomous revenue system.">
+    <link rel="icon" href="assets/images/favicon.svg?v=25" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="assets/css/styles.css?v=24">
     <link rel="canonical" href="https://xarwis.com/service-ai.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="AI Automation &amp; n8n Workflows | Xarwis">
@@ -20,38 +21,22 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI and n8n Workflow Automation", "provider": {"@type": "Organization", "name": "Xarwis Technology Solutions"}, "serviceType": "Autonomous Business Process and CRM Automation"}</script>
 </head>
 <body>
-    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
-    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
-
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="bg-grid-overlay" aria-hidden="true"></div>
-
-    <div class="hud-dock" aria-label="Background Cursor Physics">
-        <div class="hud-coords">
-            <span class="live-dot"></span>
-            <span id="hud-coords-readout">X:0512 Y:0384</span>
-        </div>
-        <div class="hud-mode-group">
-            <span>FIELD:</span>
-            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
-        </div>
-    </div>
 
     <nav class="navbar">
         <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
             <div class="brand-emblem">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
-                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                    <circle cx="60" cy="60" r="4.5" fill="#00f0ff"/>
                 </svg>
             </div>
             <div class="brand-wordmark">
                 <span class="brand-name">XARWIS</span>
-                <span class="brand-tag">TECH.OS // NY</span>
+                <span class="brand-tag">TECHNOLOGY SOLUTIONS</span>
             </div>
         </a>
 
@@ -86,26 +71,12 @@
                     </a>
                 </div>
             </div>
-            <div class="nav-item">
-                <a href="products.html" class="nav-link nav-link-has-menu">
-                    <span>Products</span>
-                    <i class="fas fa-chevron-down nav-caret"></i>
-                </a>
-                <div class="nav-dropdown">
-                    <a href="products.html" class="nav-dropdown-link">
-                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
-                        <div class="nav-dropdown-text">
-                            <strong>Xarwis Lab</strong>
-                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
+            <a href="products.html" class="nav-link">Products</a>
+            
             <a href="process.html" class="nav-link">How It Works</a>
             <a href="results.html" class="nav-link">Results</a>
             <a href="blog.html" class="nav-link">Blog</a>
             <a href="pricing.html" class="nav-link">Pricing</a>
-            <a href="contact.html" class="nav-link">Contact</a>
         </div>
 
         <div class="nav-actions">
@@ -124,7 +95,7 @@
                 </div>
 
                 <div>
-                    <div class="cyber-eyebrow"><i class="fas fa-diagram-project"></i><span data-scramble>SERVICE // 03 — AI AUTOMATION &amp; N8N</span></div>
+                    <div class="cyber-eyebrow"><i class="fas fa-diagram-project"></i><span>SERVICE &middot; 03 — AI AUTOMATION &amp; N8N</span></div>
                     <h1 class="page-title">Autonomous <span class="text-gradient">AI &amp; n8n Automation</span></h1>
                     <p class="page-subtitle">
                         We connect your business development tools, email marketing sequencers, scrapers, and CRM using n8n and AI agents—creating a self-running workflow engine that exchanges data across platforms automatically 24/7.
@@ -132,7 +103,7 @@
                 </div>
 
                 <!-- Step 1 -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">01</div>
                         <div>
@@ -150,7 +121,7 @@
                 </article>
 
                 <!-- Step 2 -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">02</div>
                         <div>
@@ -169,7 +140,7 @@
                 </article>
 
                 <!-- Step 3 -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">03</div>
                         <div>
@@ -188,30 +159,64 @@
                 </article>
 
                 <!-- Step 4: Reply Ops & 5-Minute SLA -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">04</div>
                         <div>
-                            <span class="panel-badge">REPLY OPS // SPEED-TO-LEAD</span>
+                            <span class="panel-badge">REPLY OPS &middot; SPEED-TO-LEAD</span>
                             <h2>The 5-Minute Reply SLA &amp; 3-Bucket Routing Architecture</h2>
                         </div>
                     </div>
                     <p>
                         Most outbound teams spend 95% of their engineering effort on sending and 5% on reply handling—even though MIT / Lead Response Management and <em>Harvard Business Review</em> studies show B2B firms average 42–47 hours to reply, while responding within <strong>5 minutes vs. 30 minutes</strong> yields <strong>100x higher contact odds and 21x higher qualification odds</strong>.
                     </p>
+                    <div class="diagram-card">
+                        <div class="diagram-caption">
+                            <span>N8N INBOX WEBHOOK &rarr; LLM CLASSIFICATION &rarr; &lt;5-MIN HUMAN-APPROVED REPLY</span>
+                            <span>REPLY OPS PIPELINE</span>
+                        </div>
+                        <div class="flow-diagram" role="region" aria-label="n8n 3-Bucket Reply Ops Workflow">
+                            <div class="flow-node">
+                                <span class="flow-node-step">IMAP / Webhook</span>
+                                <h4>Inbound Reply</h4>
+                                <p>Message-ID Guard<br>HubSpot / Zoho Lookup</p>
+                            </div>
+                            <div class="flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-node">
+                                <span class="flow-node-step">n8n + LLM Triage</span>
+                                <h4>JSON Classifier</h4>
+                                <p>Intent &amp; Sentiment<br>OOO Date Extraction</p>
+                            </div>
+                            <div class="flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-split-col">
+                                <div class="flow-branch-card branch-ok">
+                                    <span class="flow-branch-title">Bucket 1 &middot; Positive Interest</span>
+                                    <p>Draft with time slots + team ping for &lt;5-min approval</p>
+                                </div>
+                                <div class="flow-branch-card branch-info">
+                                    <span class="flow-branch-title">Bucket 2 &middot; Neutral or Question</span>
+                                    <p>Context-aware answer + 1 insight + CRM thread log</p>
+                                </div>
+                                <div class="flow-branch-card branch-warn">
+                                    <span class="flow-branch-title">Bucket 3 &middot; Opt-Out or OOO</span>
+                                    <p>Global suppression OR pause &amp; auto-resume on return date</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="compare-grid">
                         <div class="compare-card compare-good">
-                            <span class="compare-label">BUCKET 1 // POSITIVE INTEREST</span>
+                            <span class="compare-label">BUCKET 1 &middot; POSITIVE INTEREST</span>
                             <h4>Instant Alert + AI Draft</h4>
                             <p>n8n fetches HubSpot/Zoho deal context, generates a context-aware draft with two proposed time slots and a booking link, and pings your team immediately for &lt;5-minute approve-and-send.</p>
                         </div>
                         <div class="compare-card compare-accent">
-                            <span class="compare-label">BUCKET 2 // NEUTRAL / QUESTION</span>
+                            <span class="compare-label">BUCKET 2 &middot; NEUTRAL / QUESTION</span>
                             <h4>Value-First Clarification</h4>
                             <p>Drafts a concise response delivering one concrete insight, one clarifying question, and an optional resource link—keeping momentum without sounding scripted.</p>
                         </div>
                         <div class="compare-card compare-bad">
-                            <span class="compare-label">BUCKET 3 // OPT-OUT &amp; OOO</span>
+                            <span class="compare-label">BUCKET 3 &middot; OPT-OUT &amp; OOO</span>
                             <h4>Global Suppression &amp; Return Scheduling</h4>
                             <p>Opt-outs sync across every domain and CRM immediately. Out-of-Office replies run through LLM date extraction to log <code>return_date</code> in CRM, pause sequences, and auto-resume on their return morning.</p>
                         </div>
@@ -219,7 +224,7 @@
                 </article>
 
                 <!-- Step 5 -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">05</div>
                         <div>
@@ -235,7 +240,7 @@
                         <li><i class="fas fa-coins"></i><span><strong>Cost Efficiency at Volume:</strong> Execute tens of thousands of enrichments, AI calls, and CRM syncs without punitive per-step connector bills.</span></li>
                     </ul>
                     <div class="cta-row">
-                        <a href="contact.html?plan=AI%20Sales%20Automation" class="btn-cyber"><span>Design Your n8n Engine</span><i class="fas fa-bolt"></i></a>
+                        <a href="contact.html?plan=AI%20Sales%20Automation" class="btn-cyber"><span>Design Your n8n Engine</span><i class="fas fa-arrow-right"></i></a>
                         <a href="products.html" class="btn-cyber-outline"><span>View Xarwis Lab Product</span><i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
@@ -255,7 +260,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=14"></script>
+    <script src="assets/js/bg-engine.js?v=24"></script>
+    <script src="assets/js/main.js?v=24"></script>
 </body>
 </html>

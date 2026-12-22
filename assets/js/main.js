@@ -1,118 +1,21 @@
 /**
- * XARWIS // MULTI-PAGE INTERACTIVITY, DELAYED CTA & LEAD RELAY CONTROLLER
+ * XARWIS // MULTI-PAGE INTERACTIVITY, LIGHTBOX, FAQ & LEAD RELAY CONTROLLER
  */
 
 (function () {
     'use strict';
 
-    /**
-     * Paste your deployed Cloudflare Worker URL here once set up
-     * (see SETUP_PRIVATE_GITHUB_LEADS.md) to save form submissions directly
-     * into a private GitHub repository folder that only you can view.
-     */
     const LEAD_RELAY_ENDPOINT = 'https://xarwis-enquiries.sabzarahmaddar50.workers.dev';
 
-    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
     /* ======================================================================
-       1. CUSTOM HUD CURSOR
+       1. KPI COUNTERS (Smooth Ease-Out)
        ====================================================================== */
-    const dot = document.getElementById('hud-cursor-dot');
-    const ring = document.getElementById('hud-cursor-ring');
-
-    if (isFinePointer && dot && ring) {
-        document.body.classList.add('hud-cursor-active');
-        let tx = window.innerWidth * 0.5;
-        let ty = window.innerHeight * 0.5;
-        let rx = tx;
-        let ry = ty;
-        let ringRaf = 0;
-
-        function followRing() {
-            rx += (tx - rx) * 0.28;
-            ry += (ty - ry) * 0.28;
-            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-            if (Math.abs(tx - rx) > 0.35 || Math.abs(ty - ry) > 0.35) {
-                ringRaf = requestAnimationFrame(followRing);
-            } else {
-                ring.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
-                ringRaf = 0;
-            }
-        }
-
-        window.addEventListener('pointermove', (e) => {
-            tx = e.clientX;
-            ty = e.clientY;
-            dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
-            if (!ringRaf) ringRaf = requestAnimationFrame(followRing);
-        }, { passive: true });
-
-        window.addEventListener('pointerdown', () => document.body.classList.add('cursor-down'));
-        window.addEventListener('pointerup', () => document.body.classList.remove('cursor-down'));
-
-        const hoverSel = 'a, button, .holo-card, .hud-mode-btn, .faq-question, input, select, textarea';
-        document.addEventListener('mouseover', (e) => {
-            if (e.target.closest(hoverSel)) document.body.classList.add('cursor-hover');
-        });
-        document.addEventListener('mouseout', (e) => {
-            if (e.target.closest(hoverSel)) document.body.classList.remove('cursor-hover');
-        });
-    }
-
-    /* ======================================================================
-       2. LIGHTWEIGHT HOLOGRAPHIC CARD SPOTLIGHT (Zero Layout Thrash)
-       ====================================================================== */
-    if (isFinePointer) {
-        document.querySelectorAll('.holo-card').forEach((card) => {
-            let pending = false;
-            let cx = 0;
-            let cy = 0;
-            card.addEventListener('pointermove', (e) => {
-                const r = card.getBoundingClientRect();
-                cx = e.clientX - r.left;
-                cy = e.clientY - r.top;
-                if (!pending) {
-                    pending = true;
-                    requestAnimationFrame(() => {
-                        card.style.setProperty('--card-x', `${cx}px`);
-                        card.style.setProperty('--card-y', `${cy}px`);
-                        pending = false;
-                    });
-                }
-            }, { passive: true });
-        });
-    }
-
-    /* ======================================================================
-       3. TEXT SCRAMBLE & KPI COUNTERS
-       ====================================================================== */
-    const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%';
-    document.querySelectorAll('[data-scramble]').forEach((el) => {
-        const target = el.textContent.trim();
-        const start = performance.now();
-        const dur = 600;
-        function step(now) {
-            const p = Math.min(1, (now - start) / dur);
-            const rev = Math.floor(p * target.length);
-            let out = '';
-            for (let i = 0; i < target.length; i++) {
-                if (target[i] === ' ') out += ' ';
-                else if (i < rev) out += target[i];
-                else out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-            }
-            el.textContent = out;
-            if (p < 1) requestAnimationFrame(step);
-            else el.textContent = target;
-        }
-        requestAnimationFrame(step);
-    });
-
     document.querySelectorAll('[data-count-to]').forEach((el) => {
         const target = parseFloat(el.dataset.countTo || '0');
         const prefix = el.dataset.prefix || '';
         const suffix = el.dataset.suffix || '';
         const start = performance.now();
-        const dur = 1000;
+        const dur = 850;
         function tick(now) {
             const t = Math.min(1, (now - start) / dur);
             const eased = 1 - Math.pow(1 - t, 3);
@@ -123,7 +26,7 @@
     });
 
     /* ======================================================================
-       4. MOBILE NAVIGATION TOGGLE
+       2. MOBILE NAVIGATION TOGGLE
        ====================================================================== */
     const mobileToggle = document.getElementById('mobile-menu-toggle');
     const navLinks = document.getElementById('nav-links');
@@ -132,22 +35,76 @@
     }
 
     /* ======================================================================
-       5. DELAYED SERVICE INQUIRY PROMPT (Displays after a few seconds)
+       3. XARWIS LAB SCREENSHOT LIGHTBOX (products.html)
+       ====================================================================== */
+    const zoomables = document.querySelectorAll('[data-lightbox-src]');
+    if (zoomables.length) {
+        const lb = document.createElement('div');
+        lb.className = 'lab-lightbox';
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-modal', 'true');
+        lb.innerHTML = `
+            <div class="lab-lightbox-dialog">
+                <div class="lab-lightbox-bar">
+                    <span id="lab-lightbox-caption">Xarwis Clinical Lab Preview</span>
+                    <button type="button" class="lab-lightbox-close" id="lab-lightbox-close">Close</button>
+                </div>
+                <img id="lab-lightbox-img" src="" alt="Xarwis Clinical Lab Screenshot">
+            </div>
+        `;
+        document.body.appendChild(lb);
+
+        const lbImg = document.getElementById('lab-lightbox-img');
+        const lbCap = document.getElementById('lab-lightbox-caption');
+        const lbClose = document.getElementById('lab-lightbox-close');
+
+        function closeLightbox() {
+            lb.classList.remove('open');
+        }
+
+        zoomables.forEach((el) => {
+            el.addEventListener('click', () => {
+                lbImg.src = el.dataset.lightboxSrc || '';
+                lbCap.textContent = el.dataset.lightboxCaption || 'Xarwis Clinical Lab';
+                lb.classList.add('open');
+            });
+        });
+
+        lbClose?.addEventListener('click', closeLightbox);
+        lb.addEventListener('click', (e) => {
+            if (e.target === lb) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+        });
+    }
+
+    /* ======================================================================
+       4. DELAYED SERVICE INQUIRY PROMPT (Displays subtly after 6 seconds)
        ====================================================================== */
     const isContactPage = window.location.pathname.toLowerCase().includes('contact');
+    const isProductsPage = window.location.pathname.toLowerCase().includes('products');
     const rootPrefix = window.location.pathname.includes('/blog/') ? '../' : '';
     if (!isContactPage && sessionStorage.getItem('xarwis_prompt_dismissed') !== '1') {
         const toast = document.createElement('aside');
         toast.className = 'lead-prompt-toast';
-        toast.setAttribute('aria-label', 'Service Inquiry Prompt');
+        toast.setAttribute('aria-label', 'Inquiry Prompt');
+        const promptText = isProductsPage
+            ? 'Need offline Xarwis Lab licensing for your clinic or multi-PC setup? Contact our team directly.'
+            : 'Questions about outbound infrastructure or n8n automation? Request a scope call with our team.';
+        const promptHref = isProductsPage
+            ? `${rootPrefix}contact.html?plan=Xarwis%20Lab%20Licensing`
+            : `${rootPrefix}contact.html`;
+        const promptLabel = isProductsPage ? 'Request Lab Licensing' : 'Contact Sales';
+
         toast.innerHTML = `
             <div class="lead-prompt-head">
-                <span class="lead-prompt-badge"><span class="live-dot"></span><span>QUICK CONNECT</span></span>
+                <span class="lead-prompt-badge"><span class="live-dot"></span><span>DIRECT INQUIRY</span></span>
                 <button type="button" class="lead-prompt-close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
             </div>
-            <p>Interested in any of these services? Click below to fill out our quick contact form.</p>
-            <a href="${rootPrefix}contact.html" class="lead-prompt-link">
-                <span>Fill Contact Form</span>
+            <p>${promptText}</p>
+            <a href="${promptHref}" class="lead-prompt-link">
+                <span>${promptLabel}</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
         `;
@@ -160,11 +117,11 @@
 
         setTimeout(() => {
             toast.classList.add('visible');
-        }, 4500);
+        }, 6500);
     }
 
     /* ======================================================================
-       6. CONTACT FORM SUBMISSION (Private GitHub Relay + Mailto Fallback)
+       5. CONTACT FORM SUBMISSION (Private GitHub Relay + Mailto Fallback)
        ====================================================================== */
     const contactForm = document.getElementById('xarwis-contact-form');
     if (contactForm) {
@@ -253,7 +210,6 @@
                 }
             }
 
-            // Fallback when direct submission is unavailable
             contactForm.style.display = 'none';
             document.getElementById('form-success')?.classList.add('active');
             const detailEl = document.getElementById('form-success-detail');
@@ -266,7 +222,7 @@
     }
 
     /* ======================================================================
-       7. INTERACTIVE FAQ ACCORDION (Pricing Page)
+       6. INTERACTIVE FAQ ACCORDION (Pricing Page)
        ====================================================================== */
     document.querySelectorAll('.faq-question').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -277,8 +233,9 @@
             if (!wasOpen) item.classList.add('open');
         });
     });
+
     /* ======================================================================
-       8. BLOG DIRECTORY & ARTICLE READER (blog.html + posts/posts.json)
+       7. BLOG DIRECTORY & ARTICLE READER (blog.html + posts/posts.json)
        ====================================================================== */
     const blogFeed = document.getElementById('blog-feed');
     if (blogFeed) {
@@ -355,8 +312,7 @@
             h2.style.fontSize = 'clamp(1.6rem, 3vw, 2.2rem)';
             article.appendChild(h2);
 
-            const lead = makeEl('p', '', post.summary);
-            lead.style.color = '#e2e8f0';
+            const lead = makeEl('p', 'blog-lead', post.summary);
             article.appendChild(lead);
 
             const body = makeEl('div', 'blog-article-body');
@@ -378,7 +334,8 @@
                 }
                 if (sec.table && sec.table.headers && sec.table.rows) {
                     const wrap = makeEl('div', 'data-table-wrap');
-                    const table = makeEl('table', 'cyber-table');
+                    const table = document.createElement('table');
+                    table.className = 'cyber-table';
                     const thead = document.createElement('thead');
                     const headTr = document.createElement('tr');
                     sec.table.headers.forEach((hText) => {

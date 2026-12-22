@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Email Marketing &amp; Deliverability | Xarwis</title>
     <meta name="description" content="Fully managed cold email marketing: domain & tenant isolation, SPF/DKIM/DMARC alignment, gradual warm-up, micro-segmentation, and daily inbox monitoring.">
+    <link rel="icon" href="assets/images/favicon.svg?v=25" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="assets/css/styles.css?v=24">
     <link rel="canonical" href="https://xarwis.com/service-email.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Email Marketing &amp; Deliverability | Xarwis">
@@ -20,38 +21,22 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Email Marketing and Deliverability Engineering", "provider": {"@type": "Organization", "name": "Xarwis Technology Solutions"}, "serviceType": "Isolated Outbound Email Infrastructure"}</script>
 </head>
 <body>
-    <div class="hud-cursor-dot" id="hud-cursor-dot" aria-hidden="true"></div>
-    <div class="hud-cursor-ring" id="hud-cursor-ring" aria-hidden="true"></div>
-
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="bg-grid-overlay" aria-hidden="true"></div>
-
-    <div class="hud-dock" aria-label="Background Cursor Physics">
-        <div class="hud-coords">
-            <span class="live-dot"></span>
-            <span id="hud-coords-readout">X:0512 Y:0384</span>
-        </div>
-        <div class="hud-mode-group">
-            <span>FIELD:</span>
-            <button type="button" class="hud-mode-btn active" data-field-mode="attract">ATTRACT</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="vortex">VORTEX</button>
-            <button type="button" class="hud-mode-btn" data-field-mode="warp">WARP</button>
-        </div>
-    </div>
 
     <nav class="navbar">
         <a href="index.html" class="brand-logo" aria-label="Xarwis Home">
             <div class="brand-emblem">
                 <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 44V30L60 8L98 30V44" stroke="#00f0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 76V90L60 112L98 90V76" stroke="#d946ef" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M40 48L60 60M80 48L60 60M60 60L40 72M60 60L80 72" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round"/>
-                    <circle cx="60" cy="60" r="4" fill="#00f0ff"/>
+                    <circle cx="60" cy="60" r="4.5" fill="#00f0ff"/>
                 </svg>
             </div>
             <div class="brand-wordmark">
                 <span class="brand-name">XARWIS</span>
-                <span class="brand-tag">TECH.OS // NY</span>
+                <span class="brand-tag">TECHNOLOGY SOLUTIONS</span>
             </div>
         </a>
 
@@ -86,26 +71,12 @@
                     </a>
                 </div>
             </div>
-            <div class="nav-item">
-                <a href="products.html" class="nav-link nav-link-has-menu">
-                    <span>Products</span>
-                    <i class="fas fa-chevron-down nav-caret"></i>
-                </a>
-                <div class="nav-dropdown">
-                    <a href="products.html" class="nav-dropdown-link">
-                        <div class="nav-dropdown-icon"><i class="fas fa-flask-vial"></i></div>
-                        <div class="nav-dropdown-text">
-                            <strong>Xarwis Lab</strong>
-                            <span>100% offline Windows diagnostic reporting &amp; billing</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
+            <a href="products.html" class="nav-link">Products</a>
+            
             <a href="process.html" class="nav-link">How It Works</a>
             <a href="results.html" class="nav-link">Results</a>
             <a href="blog.html" class="nav-link">Blog</a>
             <a href="pricing.html" class="nav-link">Pricing</a>
-            <a href="contact.html" class="nav-link">Contact</a>
         </div>
 
         <div class="nav-actions">
@@ -124,7 +95,7 @@
                 </div>
 
                 <div>
-                    <div class="cyber-eyebrow"><i class="fas fa-envelope-open-text"></i><span data-scramble>SERVICE // 02 — EMAIL MARKETING</span></div>
+                    <div class="cyber-eyebrow"><i class="fas fa-envelope-open-text"></i><span>SERVICE &middot; 02 — EMAIL MARKETING</span></div>
                     <h1 class="page-title">State-of-the-Art <span class="text-gradient">Email Marketing</span></h1>
                     <p class="page-subtitle">
                         Inbox placement is earned gradually, never forced. We handle your entire email infrastructure end-to-end on isolated, replaceable domains so your primary corporate domain and employee mailboxes stay 100% protected.
@@ -132,11 +103,11 @@
                 </div>
 
                 <!-- Step 1: The Foundation -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">01</div>
                         <div>
-                            <span class="panel-badge">THE FOUNDATION // ROOT-CAUSE DIAGNOSTIC</span>
+                            <span class="panel-badge">THE FOUNDATION &middot; ROOT-CAUSE DIAGNOSTIC</span>
                             <h2>Why Most Cold Email Fails Before a Single Word Is Read</h2>
                         </div>
                     </div>
@@ -145,17 +116,17 @@
                     </p>
                     <div class="compare-grid">
                         <div class="compare-card compare-bad">
-                            <span class="compare-label">FAILURE MODE 01 // SPAM</span>
+                            <span class="compare-label">FAILURE MODE 01 &middot; SPAM</span>
                             <h4>Deliverability &amp; Setup</h4>
                             <p>Unisolated domains, broken DNS alignment, skipped warm-up, HTML/tracking pixels, or high bounces push messages straight into Junk/Quarantine.</p>
                         </div>
                         <div class="compare-card compare-bad">
-                            <span class="compare-label">FAILURE MODE 02 // LIST</span>
+                            <span class="compare-label">FAILURE MODE 02 &middot; LIST</span>
                             <h4>Data Decay &amp; Catch-Alls</h4>
                             <p>Unverified contacts, catch-all blind spots, and broad unsegmented exports spike bounce rates and burn sender reputation within days.</p>
                         </div>
                         <div class="compare-card compare-bad">
-                            <span class="compare-label">FAILURE MODE 03 // OFFER</span>
+                            <span class="compare-label">FAILURE MODE 03 &middot; OFFER</span>
                             <h4>Weak Cold Positioning</h4>
                             <p>Generic inbound messaging with no timing signal, no proof, and high friction gets ignored even when it lands in the Primary inbox.</p>
                         </div>
@@ -163,7 +134,7 @@
                 </article>
 
                 <!-- Step 2: Isolation & Containment -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">02</div>
                         <div>
@@ -174,6 +145,38 @@
                     <p>
                         Mailbox providers judge reputation per mailbox, per domain, and per tenant—and spam filters scan every URL inside an email body. We keep cold outreach completely separated from your core business assets.
                     </p>
+                    <div class="diagram-card">
+                        <div class="diagram-caption">
+                            <span>PRIMARY DOMAIN ISOLATION &amp; 50/50 PROVIDER ROUTING</span>
+                            <span>RISK CONTAINMENT</span>
+                        </div>
+                        <div class="flow-diagram" role="region" aria-label="Domain Isolation and 50/50 Google and Microsoft 365 Routing Diagram">
+                            <div class="flow-node flow-node-safe">
+                                <span class="flow-node-step">Protected Core Asset</span>
+                                <h4>Primary Brand Domain</h4>
+                                <p>Invoices, team mail &amp; auth<br>Zero cold outreach sent</p>
+                                <span class="flow-node-tag"><i class="fas fa-shield-halved"></i> 100% Air-Gapped</span>
+                            </div>
+                            <div class="flow-divider" aria-hidden="true"></div>
+                            <div class="flow-node">
+                                <span class="flow-node-step">Secondary .com Domains</span>
+                                <h4>Isolated Sending Tenants</h4>
+                                <p>SPF &le;10 lookups + 2048-bit DKIM<br>Aligned DMARC + Standalone SSL</p>
+                                <span class="flow-node-tag"><i class="fas fa-check-circle"></i> Replaceable &amp; Horizontal</span>
+                            </div>
+                            <div class="flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-split-col">
+                                <div class="flow-branch-card branch-info">
+                                    <span class="flow-branch-title">50% &middot; Google Workspace</span>
+                                    <p>2–3 week warm-up ramp &middot; ~10 cold emails/day per mailbox</p>
+                                </div>
+                                <div class="flow-branch-card branch-ok">
+                                    <span class="flow-branch-title">50% &middot; Microsoft 365 (EOP)</span>
+                                    <p>4+ week aged .com domains &middot; 2–5 cold emails/day per mailbox</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <ul class="compact-list">
                         <li><i class="fas fa-shield-halved"></i><span><strong>Lookalike Sending Domains:</strong> Clean, brand-adjacent <code>.com</code> domains registered early (no hyphens or odd TLDs) with standalone SSL landing pages (zero typosquatting or main-site redirects).</span></li>
                         <li><i class="fas fa-server"></i><span><strong>Isolated Provider Tenants (50/50 Google &amp; M365 Split):</strong> Dedicated Google Workspace and Microsoft 365 environments ensure native-to-native delivery paths without risking company mail—mitigating single-provider policy shifts.</span></li>
@@ -194,7 +197,7 @@
                 </article>
 
                 <!-- Step 3: Cryptographic Authentication -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">03</div>
                         <div>
@@ -213,7 +216,7 @@
                 </article>
 
                 <!-- Step 4: Warm-Up & 3-Level Diagnostic -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">04</div>
                         <div>
@@ -277,17 +280,17 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>Level 1 // Domain &amp; DNS</strong></td>
+                                    <td><strong>Level 1 &middot; Domain &amp; DNS</strong></td>
                                     <td>Blacklist status, domain age, SPF/DKIM/DMARC alignment</td>
                                     <td>If a secondary domain is blacklisted, retire and replace it cleanly rather than forcing recovery</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Level 2 // Seed Placement</strong></td>
+                                    <td><strong>Level 2 &middot; Seed Placement</strong></td>
                                     <td>Plain, non-promotional test copy sent to Gmail &amp; M365 seed accounts</td>
                                     <td>If plain copy misses Primary, pause live sends and extend warm-up runway</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Level 3 // Content Spam Audit</strong></td>
+                                    <td><strong>Level 3 &middot; Content Spam Audit</strong></td>
                                     <td>Spam-trigger phrasing, link density, formatting &amp; variable fallbacks</td>
                                     <td>If plain copy lands in Primary but campaign copy drops, rewrite flagged copy</td>
                                 </tr>
@@ -297,7 +300,7 @@
                 </article>
 
                 <!-- Step 5: Copywriting & Messaging Frameworks -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">05</div>
                         <div>
@@ -310,12 +313,12 @@
                     </p>
                     <div class="compare-grid">
                         <div class="compare-card compare-accent">
-                            <span class="compare-label">FRAMEWORK A // DIAGNOSTIC</span>
+                            <span class="compare-label">FRAMEWORK A &middot; DIAGNOSTIC</span>
                             <h4>Consultative Problem-First</h4>
                             <p><strong>1. Context Hook</strong> &rarr; <strong>2. Bottleneck Question</strong> &rarr; <strong>3. Comparable Proof</strong> &rarr; <strong>4. Soft Asset CTA</strong>. Best when internal workflows aren't publicly observable (professional services, consulting, complex B2B).</p>
                         </div>
                         <div class="compare-card compare-accent">
-                            <span class="compare-label">FRAMEWORK B // SIGNAL-LED</span>
+                            <span class="compare-label">FRAMEWORK B &middot; SIGNAL-LED</span>
                             <h4>External Observation</h4>
                             <p><strong>1. Verified Live Signal</strong> &rarr; <strong>2. Market/Competitor Gap</strong> &rarr; <strong>3. Operational Bottleneck</strong> &rarr; <strong>4. Audit/Walkthrough CTA</strong>. Best when ads, tech stack, hiring, or site UX are observable.</p>
                         </div>
@@ -326,7 +329,7 @@
                     </ul>
                     <div class="compare-grid">
                         <div class="compare-card">
-                            <span class="compare-label">01 // ULTRA-SHORT FRONTEND OFFER</span>
+                            <span class="compare-label">01 &middot; ULTRA-SHORT FRONTEND OFFER</span>
                             <h4>Maximum Brevity &amp; Pattern Interrupt</h4>
                             <pre class="code-blueprint">{{first_name}} — open to a complimentary {{audit_or_asset}} for {{company_name}}?
 
@@ -335,17 +338,17 @@
 P.S. {{comparable_proof_metric_and_timeframe}}</pre>
                         </div>
                         <div class="compare-card">
-                            <span class="compare-label">02 // VALUE ASSET + CASE PROOF</span>
+                            <span class="compare-label">02 &middot; VALUE ASSET + CASE PROOF</span>
                             <h4>Proof + Immediate Utility Upfront</h4>
                             <pre class="code-blueprint">{{first_name}} — put together a {{brief_or_teardown}} for {{company_name}} breaking down the {{mechanism}} we used to help {{peer_type}} achieve {{outcome}} in {{timeframe}}. Worth sending over?</pre>
                         </div>
                         <div class="compare-card">
-                            <span class="compare-label">03 // OUTCOME + RISK REVERSAL</span>
+                            <span class="compare-label">03 &middot; OUTCOME + RISK REVERSAL</span>
                             <h4>Eliminates Skepticism Upfront</h4>
                             <pre class="code-blueprint">{{first_name}} — exploring ways to drive {{specific_outcome}} via {{mechanism}} for {{company_name}} over the next {{timeframe}}? Asking since we structure it around {{risk_reversal_or_milestone}} — open to seeing how?</pre>
                         </div>
                         <div class="compare-card">
-                            <span class="compare-label">04 // PAIN POINT + MECHANISM</span>
+                            <span class="compare-label">04 &middot; PAIN POINT + MECHANISM</span>
                             <h4>Problem-First Consultative Angle</h4>
                             <pre class="code-blueprint">{{first_name}} — {{diagnostic_pain_question}}?
 
@@ -356,7 +359,7 @@ Our {{mechanism}} helps {{icp_role}} achieve {{end_result}} without {{common_obj
 P.S. {{comparable_social_proof}}</pre>
                         </div>
                         <div class="compare-card compare-accent">
-                            <span class="compare-label">05 // SIGNAL-BASED OBSERVATION</span>
+                            <span class="compare-label">05 &middot; SIGNAL-BASED OBSERVATION</span>
                             <h4>Research-Led External Trigger</h4>
                             <pre class="code-blueprint">{{first_name}} — {{verified_live_signal_or_gap}}.
 
@@ -365,7 +368,7 @@ Noticed {{specific_bottleneck_or_competitor_delta}}.
 Open to a quick walkthrough on how we'd fix this?</pre>
                         </div>
                         <div class="compare-card compare-good">
-                            <span class="compare-label">FOLLOW-UP CADENCE // 1–3 DAYS THREADED</span>
+                            <span class="compare-label">FOLLOW-UP CADENCE &middot; 1–3 DAYS THREADED</span>
                             <h4>3-Step Value-Add Sequence (Re: Thread)</h4>
                             <p><strong>Touch 2 (Specifics):</strong> Outline 2–3 concrete levers you would deploy.<br><strong>Touch 3 (Bulleted Proof):</strong> Share scannable outcomes delivered for similar teams.<br><strong>Touch 4 (Market Insight):</strong> Share a vertical benchmark or data gap before closing cleanly.</p>
                         </div>
@@ -411,7 +414,7 @@ Open to a quick walkthrough on how we'd fix this?</pre>
                 </article>
 
                 <!-- Step 6: Compliance & Protection -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">06</div>
                         <div>
@@ -430,7 +433,7 @@ Open to a quick walkthrough on how we'd fix this?</pre>
                 </article>
 
                 <!-- Step 7: Campaign Telemetry & KPIs -->
-                <article class="holo-card linear-block" data-tilt>
+                <article class="holo-card linear-block">
                     <div class="linear-block-header">
                         <div class="step-index">07</div>
                         <div>
@@ -495,7 +498,7 @@ Open to a quick walkthrough on how we'd fix this?</pre>
         </div>
     </footer>
 
-    <script src="assets/js/bg-engine.js?v=12"></script>
-    <script src="assets/js/main.js?v=14"></script>
+    <script src="assets/js/bg-engine.js?v=24"></script>
+    <script src="assets/js/main.js?v=24"></script>
 </body>
 </html>
