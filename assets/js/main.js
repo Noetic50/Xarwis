@@ -203,6 +203,7 @@
                 company,
                 service,
                 notes,
+                hp: document.getElementById('contact-hp')?.value || '',
                 submittedAt: new Date().toISOString(),
                 source: window.location.href
             };
