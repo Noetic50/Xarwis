@@ -230,11 +230,11 @@
                         </li>
                         <li>
                             <i class="fas fa-file-zipper"></i>
-                            <span><strong>Older Windows 10 (64-bit Offline ZIP, ~15.4 MB):</strong> Direct one-click standalone archive for older Windows 10 builds without Store access.</span>
+                            <span><strong>Older Windows 10 (<span id="xl-win10-meta">64-bit Offline ZIP, v1.0.6.0 &middot; 15.4 MB</span>):</strong> Direct one-click standalone archive for older Windows 10 builds without Store access.</span>
                         </li>
                         <li>
                             <i class="fas fa-file-zipper"></i>
-                            <span><strong>Windows 7 Legacy (32-bit x86 ZIP, ~9.4 MB):</strong> Direct one-click standalone archive built specifically for Windows 7 clinics.</span>
+                            <span><strong>Windows 7 Legacy (<span id="xl-win7-meta">32-bit x86 ZIP, v1.0.6.0 &middot; 9.4 MB</span>):</strong> Direct one-click standalone archive built specifically for Windows 7 clinics.</span>
                         </li>
                     </ul>
                     <div class="cta-row">
@@ -250,13 +250,13 @@
                                 <span class="ms-store-title">Microsoft Store (Win 10 / 11)</span>
                             </span>
                         </a>
-                        <a href="https://raw.githubusercontent.com/Noetic50/Xarwis_Laboratory_Software/main/releases/XarwisLab_Store_x64.zip" download="XarwisLab_Store_x64.zip" class="btn-cyber-outline">
+                        <a id="btn-dl-win10-zip" href="https://github.com/Noetic50/Xarwis_Laboratory_Software/releases/download/v1.0.6.0/XarwisLab_Store_x64_v1.0.6.0.zip" download="XarwisLab_Store_x64_v1.0.6.0.zip" class="btn-cyber-outline">
                             <i class="fas fa-download"></i>
-                            <span>Older Win 10 (x64 ZIP)</span>
+                            <span id="lbl-dl-win10-zip">Older Win 10 (x64 v1.0.6.0 ZIP)</span>
                         </a>
-                        <a href="https://raw.githubusercontent.com/Noetic50/Xarwis_Laboratory_Software/main/releases/XarwisLab_Win7_Legacy_x86.zip" download="XarwisLab_Win7_Legacy_x86.zip" class="btn-cyber-outline">
+                        <a id="btn-dl-win7-zip" href="https://github.com/Noetic50/Xarwis_Laboratory_Software/releases/download/v1.0.6.0/XarwisLab_Win7_Legacy_x86_v1.0.6.0.zip" download="XarwisLab_Win7_Legacy_x86_v1.0.6.0.zip" class="btn-cyber-outline">
                             <i class="fas fa-download"></i>
-                            <span>Windows 7 Legacy (x86 ZIP)</span>
+                            <span id="lbl-dl-win7-zip">Windows 7 Legacy (x86 v1.0.6.0 ZIP)</span>
                         </a>
                         <a href="contact.html?plan=Xarwis%20Lab%20Licensing" class="btn-cyber">
                             <i class="fas fa-envelope"></i>
@@ -406,5 +406,36 @@
     </footer>
 
     <script src="assets/js/main.js?v=25"></script>
+    <script>
+      (function () {
+        var feedUrl = "https://raw.githubusercontent.com/Noetic50/Xarwis_Laboratory_Software/main/updates.json";
+        fetch(feedUrl, { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.channels) return;
+            var s = data.channels.standalone;
+            if (s && s.zip_url) {
+              var b10 = document.getElementById("btn-dl-win10-zip");
+              var l10 = document.getElementById("lbl-dl-win10-zip");
+              var m10 = document.getElementById("xl-win10-meta");
+              var fname10 = s.zip_url.split("/").pop() || "XarwisLab_Store_x64.zip";
+              if (b10) { b10.href = s.zip_url; b10.setAttribute("download", fname10); }
+              if (l10 && s.version) l10.textContent = "Older Win 10 (x64 v" + s.version + " ZIP)";
+              if (m10 && s.version) m10.textContent = "64-bit Offline ZIP, v" + s.version + (s.size_mb ? " \u00b7 " + s.size_mb + " MB" : "");
+            }
+            var w7 = data.channels.legacy_win7;
+            if (w7 && w7.zip_url) {
+              var b7 = document.getElementById("btn-dl-win7-zip");
+              var l7 = document.getElementById("lbl-dl-win7-zip");
+              var m7 = document.getElementById("xl-win7-meta");
+              var fname7 = w7.zip_url.split("/").pop() || "XarwisLab_Win7_Legacy_x86.zip";
+              if (b7) { b7.href = w7.zip_url; b7.setAttribute("download", fname7); }
+              if (l7 && w7.version) l7.textContent = "Windows 7 Legacy (x86 v" + w7.version + " ZIP)";
+              if (m7 && w7.version) m7.textContent = "32-bit x86 ZIP, v" + w7.version + (w7.size_mb ? " \u00b7 " + w7.size_mb + " MB" : "");
+            }
+          })
+          .catch(function () {});
+      })();
+    </script>
 </body>
 </html>
