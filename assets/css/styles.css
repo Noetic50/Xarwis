@@ -1808,6 +1808,7 @@ footer {
 .footer-mini-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 1.25rem;
 }
 
@@ -1818,6 +1819,18 @@ footer {
 
 .footer-mini-links a:hover {
     color: #5eead4;
+}
+
+.footer-linkedin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.footer-linkedin-link svg {
+    color: #38bdf8;
+    flex-shrink: 0;
 }
 
 /* ==========================================================================
