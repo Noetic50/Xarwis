@@ -1666,7 +1666,7 @@ main {
 
 .lab-gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.15rem;
     margin-top: 0.5rem;
 }
@@ -1701,6 +1701,16 @@ main {
     object-fit: cover;
     object-position: top center;
     display: block;
+}
+
+.lab-shot-img-wrap.lab-shot-contain {
+    background: #f1f5f9;
+}
+
+.lab-shot-img-wrap.lab-shot-contain img {
+    object-fit: contain;
+    object-position: center;
+    padding: 0.65rem;
 }
 
 .lab-shot-meta {
@@ -1992,6 +2002,10 @@ footer {
 
     main {
         padding-top: 5rem;
+    }
+
+    .lab-gallery {
+        grid-template-columns: 1fr;
     }
 }
 
